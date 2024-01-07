@@ -1,3 +1,4 @@
+# Contents
 - [Home](https://github.com/angry-goose-initiative/wiki/wiki)
 
 **Guides**
