@@ -1,1 +1,3 @@
-1. ```$ git clone https://github.com/riscv/riscv-gnu-toolchain```
+1. ```
+$ git clone https://github.com/riscv/riscv-gnu-toolchain
+```
