@@ -3,4 +3,4 @@
 git clone https://github.com/riscv/riscv-gnu-toolchain
 ```
 
-2. Install the dependencies for your system
+2. Install the dependencies for your system specified in the toolchain's readme
