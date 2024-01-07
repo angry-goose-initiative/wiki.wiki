@@ -7,5 +7,5 @@ git clone https://github.com/riscv/riscv-gnu-toolchain
 
 3. Run this command at the root of the toolchain:
 ```
-./configure --with-arch=rv32ima --with-abi=ilp32
+./configure --prefix=/opt/riscv --with-arch=rv32ima --with-abi=ilp32
 ```
