@@ -1,6 +1,7 @@
 # Contents
 ## General
 - [Home](https://github.com/angry-goose-initiative/wiki/wiki)
+- [Useful Links](https://github.com/angry-goose-initiative/wiki/wiki/Useful-Links)
 
 ## Guides
 - [Setting up the RISC‐V Toolchain](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain)
