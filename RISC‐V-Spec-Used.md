@@ -1,0 +1,1 @@
+To run the Linux kernel, we implement the base integer ISA (RV32I) as well as the M, A, Zifenci, and Zicsr extensions.
