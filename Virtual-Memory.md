@@ -1,3 +1,43 @@
+# Overview
+- Pages are 4 KiB
+- Superpages are 4 MiB
+- A virtual address (va) is partitioned as follows:
+    - va[31:22] = VPN[1]
+    - va[21:12] = VPN[0]
+    - va[11:0] = Page offset
+    - (VPN stands for Virtual Page Number)
+- Two-level page table
+- 20-bit VPN is translated into a 22-bit physical page number (PPN) and then the page offset is concatinated to the end of the PPN to get a 34-bit physical address
+- The page table is 4 KiB (same size as a page and must be aligned to a page boundary)
+- A page table entry (pte) is partitioned as follows:
+    - pte[31:20] = PPN[1]
+    - pte[19:10] = PPN[0]
+    - pte[9:8] = RSW: Reserved for software so this is ignored
+    - pte[7] = D: Dirty bit
+        - Indicates the virtual page has been written since the last time the D bit was cleared
+    - pte[6] = A: Accessed bit
+        - Indicates the virtual page has been read, written, or fetched from since the last time the A bit was cleared
+    - pte[5] = G: Designates global mapping (mappings that exist in all address spaces)
+        - For non-leaf PTEs, the global setting implies that all mappings in the subsequent levels of the page table are global
+    - pte[4] = U: Indicates if the page is accessible in U-mode
+        - If sstatus.SUM is set, S-mode can also access pages with U=1. Fault otherwise
+        - Supervisor cannot execute code on pages with U=1
+    - pte[3] = X: Indicates if page is executable
+        - Attempting to fetch an instruction from a page where this is not set raises a page-fault exception
+    - pte[2] = W: Indicates if page is writable
+        - Attempting to execute a store, store-conditional, or AMO instruction whose effective address lies within a page without write permissions raises a store page-fault exception (AMO instruction only raise store page-fault exceptions)
+    - pte[1] = R: Indicates if page is readable
+        - Attempting to execute a load or load-reserved instruction whose effective address lies within a page without read permissions raises a load page-fault exception
+    - pte[0] = V: Indicates if PTE is valid
+    - When X, W, and R are all 0, the PTE is a pointer to the next level of the page table, otherwise it’s a leaf PTE
+    - Writable pages must be marked as readable (though this might not affect how we implement anything)
+    - Scheme for managing the A and D bits: When a virtual page is accessed and the A bit is clear, or is written and the D bit is clear, a page-fault exception is raised.
+- When operating in bare mode, 32-bit addresses are zero-extended resulting in a 34-bit physical address
+- PTE address:
+    - [33:12] PPN
+    - [11:2] va.VPN[i]
+    - [1:0] 0b00
+
 # Translation Process
 1. Let _a_ be satp.PPN * 2^12, and i = 1. satp must be active i.e. the system is in S-mode or U-mode)
 2. Let _pte_ be the value of PTE at address a + (va.vpn[i] * 4). If accessing PTE violates a PMA (physical memory attributes) or PMP (physical memory protection) check, raise an access-fault exception corresponding to the original access type.
