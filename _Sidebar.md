@@ -10,3 +10,5 @@
 ## Memory
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
+
+## Notes/Brainstorming
