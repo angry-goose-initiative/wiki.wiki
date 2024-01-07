@@ -1,6 +1,7 @@
 # Contents
 ## General
 - [Home](https://github.com/angry-goose-initiative/wiki/wiki)
+- [Code Guidelines](https://github.com/angry-goose-initiative/wiki/wiki/Code-Guidelines)
 - [Useful Links](https://github.com/angry-goose-initiative/wiki/wiki/Useful-Links)
 
 ## Guides
