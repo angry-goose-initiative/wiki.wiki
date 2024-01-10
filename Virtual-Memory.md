@@ -1,4 +1,5 @@
 # Overview
+- We use SV32 which is the only paging option for a 32-bit system
 - Pages are 4 KiB
 - Superpages are 4 MiB
 - A virtual address (va) is partitioned as follows:
