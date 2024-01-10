@@ -1,9 +1,5 @@
 TODO group links into more categories
 
-# Angry Goose Initiative Links
-
-TODO
-
 # RISC-V Documentation
 - [RISC-V Specs](https://riscv.org/technical/specifications/)
 - [RISC-V SBI Spec](https://github.com/riscv-non-isa/riscv-sbi-doc)
