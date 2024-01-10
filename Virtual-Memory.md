@@ -47,6 +47,7 @@ A pte is partitioned as follows:
     - [1:0] 0b00
 
 # Translation Process
+
 <u>Step 1</u>
 
 Let _a_ = satp.PPN * 2<sup>12</sup>, and _i_ = 1. (satp must be active i.e. the system is in S-mode or U-mode)
@@ -77,7 +78,7 @@ If pte.a = 0, or if the original memory access is a store and pte.d = 0, either 
 
 <u>Step 8</u>
 
-The translation is successful. The physical address is constructed as follows:
+The translation is successful. The physical address (pa) is constructed as follows:
 - pa.pgoff = va.pgoff
 - If _i_ = 1, this is a superpage translation and pa.PPN[0] = va.PPN[0] and pa.PPN[1] = pte.PPN[1]
 - Else, pa.PPN[1:0] = pte.PPN[1:0]
