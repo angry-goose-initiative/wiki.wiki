@@ -5,4 +5,4 @@
 | 16550 UART | 0xFFFFFFF0 | 0xFFFFFFF7 | 8 B |
 | IRVE debug output | 0xFFFFFFFF | 0xFFFFFFFF | 1 B |
 
-Note that the physical address space is actually 34 bits, but an address outside the 32-bit range can only be accessed using virtual memory. We won't place anything at one of these addresses.
+Note that the physical address space is actually 34 bits, but an address outside the 32-bit range can only be accessed using virtual memory. We won't place anything at any of these addresses.
