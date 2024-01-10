@@ -1,7 +1,6 @@
 # Contents
 ## General
 - [Home](https://github.com/angry-goose-initiative/wiki/wiki)
-- [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
 - [Code Guidelines](https://github.com/angry-goose-initiative/wiki/wiki/Code-Guidelines)
 - [Useful Links](https://github.com/angry-goose-initiative/wiki/wiki/Useful-Links)
 
@@ -13,6 +12,7 @@
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
 ## Implementation Details
+- [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 - [Control Status Registers (CSRs)](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs))
