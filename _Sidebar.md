@@ -12,7 +12,7 @@
 - [Linux shenanigans](https://github.com/angry-goose-initiative/wiki/wiki/Linux-shenanigans)
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
-## Memory
+## Implementation Details
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 
