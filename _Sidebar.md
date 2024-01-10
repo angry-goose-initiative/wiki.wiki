@@ -10,7 +10,7 @@
 - [Setting up LETC in Vivado & Vitis](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-LETC-in-Vivado-&-Vitis)
 - [Simulating LETC](https://github.com/angry-goose-initiative/wiki/wiki/Simulating-LETC)
 - [Linux shenanigans](https://github.com/angry-goose-initiative/wiki/wiki/Linux-shenanigans)
-- [GDB](https://github.com/angry-goose-initiative/wiki/wiki/GDB)
+- [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
 ## Memory
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
