@@ -1,7 +1,7 @@
 # Contents
 ## General
 - [Home](https://github.com/angry-goose-initiative/wiki/wiki)
-- [Our Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-Implementation)
+- [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
 - [Code Guidelines](https://github.com/angry-goose-initiative/wiki/wiki/Code-Guidelines)
 - [Useful Links](https://github.com/angry-goose-initiative/wiki/wiki/Useful-Links)
 
