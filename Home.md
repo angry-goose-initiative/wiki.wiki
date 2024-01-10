@@ -5,6 +5,6 @@ AGI is a project who's end goal is to create a softcore RISC-V CPU that’s capa
 
 # Key Repos
 ## LETC
-
+LETC (pronounced "let-see") is short for the Little Engine That Could (run linux).
 
 ## Conductor
