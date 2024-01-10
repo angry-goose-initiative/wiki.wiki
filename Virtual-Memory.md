@@ -54,7 +54,7 @@ Let _a_ = satp.PPN * 2<sup>12</sup>, and _i_ = 1. (satp must be active i.e. the 
 
 <u>Step 2</u>
 
-Let _pte_ be the value of PTE at address _a_ + (va.vpn[i] * 4). If accessing PTE violates a PMA (physical memory attribute) or PMP (physical memory protection) check, raise an access-fault exception corresponding to the original access type.
+Let _pte_ be the value of the PTE at address _a_ + (va.vpn[i] * 4). If accessing the PTE violates a PMA (physical memory attribute) or PMP (physical memory protection) check, raise an access-fault exception corresponding to the original access type.
 
 <u>Step 3</u>
 
