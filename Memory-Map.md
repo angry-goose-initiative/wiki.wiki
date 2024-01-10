@@ -1,3 +1,5 @@
+_This page documents the physical memory map of our implementation_
+
 | Region | Start (inclusive) | End (inclusive) | Size |
 | - | - | - | - |
 | RAM | 0x00000000 | 0x03FFFFFF | 64 MiB
