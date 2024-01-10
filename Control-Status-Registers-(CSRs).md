@@ -1,1 +1,1 @@
-_This page documents the behavior of all the CSRs we are implementing_
+_This page documents the behavior of all the CSRs in our implementation_
