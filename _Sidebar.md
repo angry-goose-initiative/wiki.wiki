@@ -15,6 +15,7 @@
 ## Implementation Details
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
+- [Control Status Registers (CSRs)](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs))
 
 ## Notes/Brainstorming
 - [Conductor Planning](https://github.com/angry-goose-initiative/wiki/wiki/Conductor-Planning)
