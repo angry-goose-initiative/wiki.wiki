@@ -15,8 +15,10 @@
 ## Page Table Entry (pte)
 
 A pte is partitioned as follows:
-| 31:20 - PPN[1] | 19:10 - PPN[0] | 9:8 - RSW | 7 - D | 6 - A | 5 - G | 4 - U | 3 - X | 2 - W | 1 - R | 0 - V |
-| -------------- | -------------- | --------- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| 31:20 | 19:10 | 9:8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| -- | - | - | - | - | - | - | - | - | - | - |
+| PPN[1] | PPN[0] | RSW | D | A | G | U | X | W | R | V |
+
 - PPN[1]
 - PPN[0]
 - RSW: Reserved for software so this is ignored
