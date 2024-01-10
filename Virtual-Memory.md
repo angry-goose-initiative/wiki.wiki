@@ -1,3 +1,5 @@
+_This page describes how virtual memory works on our implementation_
+
 # Overview
 - We use SV32 which is the only paging option for a 32-bit system
 - Pages are 4 KiB
@@ -16,7 +18,7 @@
 
 A pte is partitioned as follows:
 | 31:20 | 19:10 | 9:8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| -- | - | - | - | - | - | - | - | - | - | - |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | PPN[1] | PPN[0] | RSW | D | A | G | U | X | W | R | V |
 
 - PPN: Physical page number
@@ -39,20 +41,43 @@ A pte is partitioned as follows:
 
 
 
-- PTE address:
+- A PTE address is partitioned as follows:
     - [33:12] PPN
     - [11:2] va.VPN[i]
     - [1:0] 0b00
 
 # Translation Process
-1. Let _a_ be satp.PPN * 2^12, and i = 1. satp must be active i.e. the system is in S-mode or U-mode)
-2. Let _pte_ be the value of PTE at address a + (va.vpn[i] * 4). If accessing PTE violates a PMA (physical memory attributes) or PMP (physical memory protection) check, raise an access-fault exception corresponding to the original access type.
-3. If pte.V = 0 (not a valid PTE) or if pte.R = 0 and pte.W = 1 (violates writable pages must also be readable), stop and raise a page-fault exception corresponding to the original access type.
-4. Here, we know that the PTE is valid. If pte.R = 1 or pte.X = 1, go to step 5. Otherwise, this PTE is a pointer to the next level of the page table. Decrement i. If i < 0, stop and raise a page-fault exception corresponding to the original access type. Otherwise, let a be pte.PPN * 2^12 and go to step 2.
-5. At this step, a leaf PTE has been found. Determine if the requested memory access is allowed by the pte.r, pte.w, pte.x, and pte.u bits, given the current privilege mode and the value of the SUM and MXR fields of the mstatus register. If not, stop and raise a page-fault exception corresponding to the original access type.
-6. If _i_ = 1 and pte.PPN[0] != 0, this is a misaligned superpage; stop and raise a page-fault exception corresponding to the original access type.
-7. If pte.a = 0, or if the original memory access is a store and pte.d = 0, either raise a page-fault exception corresponding to the original access type.
-8. The translation is successful.
-    - pa.pgoff = va.pgoff
-    - If _i_ = 1, this is a superpage translation and pa.PPN[0] = va.PPN[0] and pa.PPN[1] = pte.PPN[1]
-    - Else, pa.PPN[1:0] = pte.PPN[1:0]
+<u>Step 1</u>
+
+Let _a_ = satp.PPN * 2<sup>12</sup>, and _i_ = 1. (satp must be active i.e. the system is in S-mode or U-mode)
+
+<u>Step 2</u>
+
+Let _pte_ be the value of PTE at address _a_ + (va.vpn[i] * 4). If accessing PTE violates a PMA (physical memory attribute) or PMP (physical memory protection) check, raise an access-fault exception corresponding to the original access type.
+
+<u>Step 3</u>
+
+If pte.V = 0 (not a valid PTE) or if pte.R = 0 and pte.W = 1 (violates writable pages must also be readable), stop and raise a page-fault exception corresponding to the original access type.
+
+<u>Step 4</u>
+
+Here, we know that the PTE is valid. If pte.R = 1 or pte.X = 1, go to step 5. Otherwise, this PTE is a pointer to the next level of the page table. Decrement i. If i < 0, stop and raise a page-fault exception corresponding to the original access type. Otherwise, let a be pte.PPN * 2^12 and go to **step 2**.
+
+<u>Step 5</u>
+
+At this step, a leaf PTE has been found. Determine if the requested memory access is allowed by the pte.r, pte.w, pte.x, and pte.u bits, given the current privilege mode and the value of the SUM and MXR fields of the mstatus register. If not, stop and raise a page-fault exception corresponding to the original access type.
+
+<u>Step 6</u>
+
+If _i_ = 1 and pte.PPN[0] != 0, this is a misaligned superpage; stop and raise a page-fault exception corresponding to the original access type.
+
+<u>Step 7</u>
+
+If pte.a = 0, or if the original memory access is a store and pte.d = 0, either raise a page-fault exception corresponding to the original access type.
+
+<u>Step 8</u>
+
+The translation is successful. The physical address is constructed as follows:
+- pa.pgoff = va.pgoff
+- If _i_ = 1, this is a superpage translation and pa.PPN[0] = va.PPN[0] and pa.PPN[1] = pte.PPN[1]
+- Else, pa.PPN[1:0] = pte.PPN[1:0]
