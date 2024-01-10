@@ -6,12 +6,13 @@ TODO
 
 # RISC-V Documentation
 - [RISC-V Specs](https://riscv.org/technical/specifications/)
-- [RISC-V SBI Specification](https://github.com/riscv-non-isa/riscv-sbi-doc)
-- <https://jborza.com/emulation/2020/04/09/riscv-environment.html>
-- <https://riscv.org/wp-content/uploads/2019/06/13.30-RISCV_OpenSBI_Deep_Dive_v5.pdf>
-- <https://github.com/riscv-software-src/opensbi>
-- <https://elinux.org/images/c/cc/Linux_on_RISC-V_%28ELC-E_2022%29.pdf> IMPORTANT: This specifies that M mode is responsible for generating timer interrupts to S mode since it dosn’t have access to the registers
-- <https://riscof.readthedocs.io/en/stable/intro.html>
+- [RISC-V SBI Spec](https://github.com/riscv-non-isa/riscv-sbi-doc)
+- [Building up a RISC-V Linux with Buildroot](https://jborza.com/emulation/2020/04/09/riscv-environment.html)
+- [Presentation about OpenSBI](https://riscv.org/wp-content/uploads/2019/06/13.30-RISCV_OpenSBI_Deep_Dive_v5.pdf)
+- [OpenSBI Repository](https://github.com/riscv-software-src/opensbi)
+- [Linux on RISC-V Presentation](https://elinux.org/images/c/cc/Linux_on_RISC-V_%28ELC-E_2022%29.pdf)
+    - IMPORTANT: This specifies that M-mode is responsible for generating timer interrupts for S-mode since it doesn’t have access to the registers
+- [RISC-V Compatibility Framework](https://riscof.readthedocs.io/en/stable/intro.html)
 
 # General Hardware
 - <https://en.wikipedia.org/wiki/16550_UART>
