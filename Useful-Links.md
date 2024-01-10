@@ -6,7 +6,7 @@ TODO
 
 # RISC-V Documentation
 - [RISC-V Specs](https://riscv.org/technical/specifications/)
-- <https://github.com/riscv-non-isa/riscv-sbi-doc>
+- [RISC-V SBI Specification](https://github.com/riscv-non-isa/riscv-sbi-doc)
 - <https://jborza.com/emulation/2020/04/09/riscv-environment.html>
 - <https://riscv.org/wp-content/uploads/2019/06/13.30-RISCV_OpenSBI_Deep_Dive_v5.pdf>
 - <https://github.com/riscv-software-src/opensbi>
