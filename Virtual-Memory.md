@@ -19,8 +19,7 @@ A pte is partitioned as follows:
 | -- | - | - | - | - | - | - | - | - | - | - |
 | PPN[1] | PPN[0] | RSW | D | A | G | U | X | W | R | V |
 
-- PPN[1]
-- PPN[0]
+- PPN: Physical page number
 - RSW: Reserved for software so this is ignored
 - D: Dirty bit, indicates the virtual page has been written since the last time the D bit was cleared
 - A: Accessed bit, indicates the virtual page has been read, written, or fetched from since the last time the A bit was cleared
