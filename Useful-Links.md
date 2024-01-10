@@ -14,6 +14,9 @@ TODO
     - IMPORTANT: This specifies that M-mode is responsible for generating timer interrupts for S-mode since it doesn’t have access to the registers
 - [RISC-V Compatibility Framework](https://riscof.readthedocs.io/en/stable/intro.html)
 
+# FPGA
+- [Cora Z7 Reference Manual](https://digilent.com/reference/programmable-logic/cora-z7/reference-manual)
+
 # General Hardware
 - <https://en.wikipedia.org/wiki/16550_UART>
 
