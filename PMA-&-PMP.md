@@ -1,1 +1,1 @@
-TODO
+_This page documents how PMA (physical memory attributes) and PMP (physical memory protection) work in our implementation_
