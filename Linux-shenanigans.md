@@ -60,13 +60,13 @@ In the future I'll try to make this the default kernel configuration, or have th
 
 We have a script in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software, from the root of that repo do the following:
 
-1. `./scripts/irve_mmode_linux.sh path/to/linux/arch/boot/Image`
+1. `./scripts/irve_mmode_linux.sh path/to/linux/arch/riscv/boot/Image`
 
 With any luck you should see the `nommulinux` RVSW bootloader run, followed by kernel messages!
 
 To step through the kernel with GDB, do
 
-1. `./scripts/irvegdb_mmode_linux.sh path/to/linux/arch/boot/Image path/to/linux/vmlinux`
+1. `./scripts/irvegdb_mmode_linux.sh path/to/linux/arch/riscv/boot/Image path/to/linux/vmlinux`
 
 The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0xC0000000, the entry point of the kernel.
 
