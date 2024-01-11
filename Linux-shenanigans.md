@@ -40,11 +40,40 @@ In preparation for the next steps, do the following:
 
 ## M-Mode Kernel
 
-TODO
+### Compilation
+
+TODO at the moment this is a highly manual flow, this will be more automated using the build-linux repo in the future
+
+1. Do `git clone https://github.com/angry-goose-initiative/linux`. This is our modified fork of the Linux kernel used by AGI projects.
+
+2. Do `git switch irve-nommu` to switch to the IRVE m-mode version of our kernel.
+
+3. Take a Linux config file from the IRVE repo and copy it to `.config` in the root of the `linux` repo.
+
+In the future I'll try to make this the default kernel configuration, or have the scripts in build-linux automatically copy it.
+
+4. Optionally tweak the config yourself with `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- xconfig` to use the graphical Qt interface.
+
+5. To actually cross-compile the kernel, do `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- all -j <number of threads here>`
+
+### Running the kernel
+
+We have a script in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software, from the root of that repo do the following:
+
+1. `./scripts/irve_mmode_linux.sh path/to/linux/arch/boot/Image`
+
+With any luck you should see the `nommulinux` RVSW bootloader run, followed by kernel messages!
+
+To step through the kernel with GDB, do
+
+1. `./scripts/irvegdb_mmode_linux.sh path/to/linux/arch/boot/Image path/to/linux/vmlinux`
+
+The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0xC0000000, the entry point of the kernel.
+
 
 ## S-Mode Kernel
 
-TODO
+TODO at the moment smode is broken, this is a high priority to support
 
 # LETC
 
