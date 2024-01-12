@@ -21,36 +21,43 @@ both compile the kernel/userspace programs and bare metal software!
 
 4. Do `make linux -j <number of threads here>` to actually compile and install the toolchain
 
-5. Ensure all of the `riscv32-unknown-linux-gnu-` tools, contained within the `bin` subdirectory of your prefix, are in your PATH. The `riscv32-unknown-elf-` tools are the Newlib variants and, as stated previously **won't work for compiling the kernel**
+5. Ensure all of the `riscv32-unknown-linux-gnu-` tools, contained within the `bin` subdirectory of your prefix, are in your PATH.
+The `riscv32-unknown-elf-` tools are the Newlib variants and, as stated previously **won't work for compiling the kernel**
 
 With that we are ready to proceed!
-
-## Clone the building helper repo
-
-The repo https://github.com/angry-goose-initiative/build-linux contains helper thingamabobs to
-aid in compiling the Linux kernel.
-
-In preparation for the next steps, do the following:
-
-1. Do `git clone https://github.com/angry-goose-initiative/build-linux.git`
-
-2. `cd` into the directory that was cloned
 
 # IRVE
 
 ## M-Mode Kernel
 
-### Compilation
+### Automated Compilation (Recommended
 
-TODO at the moment this is a highly manual flow, this will be more automated using the build-linux repo in the future
+The repo https://github.com/angry-goose-initiative/build-linux contains helper thingamabobs to
+aid in compiling the Linux kernel.
+
+1. Do `git clone https://github.com/angry-goose-initiative/build-linux.git`
+
+2. `cd` into the directory that was cloned
+
+3. `mkdir build` and `cd` into it
+
+4. `cmake ..`
+
+5. `make irve-nommu-kernel`
+
+The results will be in `build-linux/kernel/irve-nommu`. You'll likely be interested in
+`build-linux/kernel/irve-nommu/arch/riscv/boot/Image` and
+`build-linux/kernel/irve-nommu/vmlinux`
+
+TODO this will be repo will be improved in the future to support `make clean` via CMake and other fixes
+
+### Manual Compilation (Optional)
 
 1. Do `git clone https://github.com/angry-goose-initiative/linux`. This is our modified fork of the Linux kernel used by AGI projects.
 
 2. Do `git switch irve-nommu` to switch to the IRVE m-mode version of our kernel.
 
-3. Take a Linux config file from the IRVE repo and copy it to `.config` in the root of the `linux` repo.
-
-In the future I'll try to make this the default kernel configuration, or have the scripts in build-linux automatically copy it.
+3. Choose a linux config file from the `build-linux` repo and copy it to `.config` in the root of the `linux` repo.
 
 4. Optionally tweak the config yourself with `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- xconfig` to use the graphical Qt interface.
 
