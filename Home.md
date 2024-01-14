@@ -10,4 +10,7 @@ LETC (pronounced "let-see") is stands for the Little Engine That Could (run linu
 ## [IRVE](https://github.com/angry-goose-initiative/irve)
 IRVE stands for the Inextensible RISC-V Emulator.
 
+## RVSW
+Contains RISC-V software.
+
 ## [Conductor](https://github.com/angry-goose-initiative/conductor)
