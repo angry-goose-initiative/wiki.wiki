@@ -3,7 +3,7 @@ Welcome to the Angry Goose Initiative (AGI) wiki!
 # So what is AGI?
 AGI is a project who's end goal is to create a softcore RISC-V CPU that’s capable of running the Linux kernel!
 
-# Main Repos
+# Repos
 ## [LETC](https://github.com/angry-goose-initiative/letc)
 LETC (pronounced "let-see") is stands for the Little Engine That Could (run linux).
 
