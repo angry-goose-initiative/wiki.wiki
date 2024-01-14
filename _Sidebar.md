@@ -20,6 +20,7 @@
 - [Control Status Registers (CSRs)](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs))
 
 ## Linux
+- [Linux Boot Process](https://github.com/angry-goose-initiative/wiki/wiki/Linux-Boot-Process)
 
 ## Notes/Brainstorming
 - [Conductor Planning](https://github.com/angry-goose-initiative/wiki/wiki/Conductor-Planning)
