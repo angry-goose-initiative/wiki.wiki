@@ -10,7 +10,10 @@
 - Functions/methods and variables should be `snake_case`
 ## General
 - Use `constexpr` instead of `#define` for constants
+- Use `consteval` when possible
 - Use scoped enums
+- Avoid macros
+- Consider using `std::optional` and `std::variant`
 
 # Assembly
 - Use .S instead of .s for assembly files
