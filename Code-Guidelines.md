@@ -7,7 +7,7 @@
 ## Naming
 - Classes, structs, etc should be `PascalCase`
 - Constants should be `ALL_CAPS`
-- Functions/methods and variables should be `snake_case`
+- Functions/methods, namespaces, and variables should be `snake_case`
 ## General
 - Use `constexpr` instead of `#define` for constants
 - Use `consteval` when possible
