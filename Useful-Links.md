@@ -41,3 +41,4 @@ TODO group links into more categories
 - <https://gcc.gnu.org/onlinedocs/gccint/Initialization.html>
 
 - USEFUL patch info about the clint/aclint being for M-mode and SBI for S-mode: https://patchwork.kernel.org/project/linux-riscv/cover/20211007123632.697666-1-anup.patel@wdc.com/
+- Describes differences btw clint, plic, clic, etc: https://raw.githubusercontent.com/riscv/riscv-fast-interrupt/master/clic.pdf
