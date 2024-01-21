@@ -39,3 +39,5 @@ TODO group links into more categories
 - <https://github.com/takahirox/riscv-rust> This says that BBL is legacy (OpenSBI is not)
 - <https://github.com/pimaker/rvc>
 - <https://gcc.gnu.org/onlinedocs/gccint/Initialization.html>
+
+- USEFUL patch info about the clint/aclint being for M-mode and SBI for S-mode: https://patchwork.kernel.org/project/linux-riscv/cover/20211007123632.697666-1-anup.patel@wdc.com/
