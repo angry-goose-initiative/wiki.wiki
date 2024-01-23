@@ -18,6 +18,7 @@
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 - [PMA & PMP](https://github.com/angry-goose-initiative/wiki/wiki/PMA-&-PMP)
 - [Control Status Registers (CSRs)](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs))
+- [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 
 ## Linux
 - [Linux Boot Process](https://github.com/angry-goose-initiative/wiki/wiki/Linux-Boot-Process)
