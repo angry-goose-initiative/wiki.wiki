@@ -13,6 +13,7 @@
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
 ## Implementation Details
+- [LETC Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Overview)
 - [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
