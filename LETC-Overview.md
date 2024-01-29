@@ -6,4 +6,4 @@ TODO add more to description
 
 # Top Level Block Diagram
 
-![letc_fc drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/ed5239bc-9d31-42a5-8a5b-9115eb5e9916)
+![letc_fc drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/6629c00e-93e2-4735-9911-9f51e2992cd5)
