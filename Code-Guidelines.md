@@ -17,3 +17,11 @@
 
 # Assembly
 - Use .S instead of .s for assembly files
+
+# Rust
+
+todo
+
+# SystemVerilog
+
+todo
