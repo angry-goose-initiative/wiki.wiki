@@ -12,13 +12,17 @@
 - [Creating a Test Program](https://github.com/angry-goose-initiative/wiki/wiki/Creating-a-Test-Program)
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
-## Implementation Details
-- [LETC Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Overview)
+## IRVE/LETC Software Interface (EEI)
 - [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 - [PMA & PMP](https://github.com/angry-goose-initiative/wiki/wiki/PMA-&-PMP)
 - [Control Status Registers (CSRs)](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs))
+
+## IRVE Implementation
+
+## LETC (Micro)architecture
+- [LETC Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Overview)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 
 ## Linux
