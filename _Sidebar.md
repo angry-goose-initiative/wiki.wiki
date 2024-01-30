@@ -22,7 +22,7 @@
 ## IRVE Implementation
 
 ## LETC (Micro)architecture
-- [LETC Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Overview)
+- [LETC Architecture Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Architecture-Overview)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 
 ## Linux
