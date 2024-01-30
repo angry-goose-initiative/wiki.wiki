@@ -23,6 +23,7 @@
 
 ## LETC (Micro)architecture
 - [LETC Architecture Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Architecture-Overview)
+- [LETC Matrix](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Matrix)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 
 ## Linux
