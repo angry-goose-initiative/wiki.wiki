@@ -25,6 +25,7 @@
 - [LETC Architecture Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Architecture-Overview)
 - [LETC Matrix](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Matrix)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
+- [LETC Common IP](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Common-IP)
 
 ## Linux
 - [Linux Boot Process](https://github.com/angry-goose-initiative/wiki/wiki/Linux-Boot-Process)
