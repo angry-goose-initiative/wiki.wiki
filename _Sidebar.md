@@ -24,6 +24,7 @@
 ## LETC (Micro)architecture
 - [LETC Architecture Overview](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Architecture-Overview)
 - [LETC Core](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Core)
+- [LETC Core Hazards](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Core-Hazards)
 - [LETC Matrix](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Matrix)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 - [LETC Common IP](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Common-IP)
