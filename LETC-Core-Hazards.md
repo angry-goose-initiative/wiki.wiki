@@ -1,0 +1,1 @@
+todo discuss register / memory hazards and how they are mitigated in the LETC Core
