@@ -17,7 +17,7 @@ TODO group links into more categories
 
 # General Hardware
 - <https://en.wikipedia.org/wiki/16550_UART>
-- http://www.gstitt.ece.ufl.edu/courses/fall15/eel4720_5721/labs/refs/AXI4_specification.pdf
+- [AXI Spec](http://www.gstitt.ece.ufl.edu/courses/fall15/eel4720_5721/labs/refs/AXI4_specification.pdf)
 
 # Linux
 - <https://buildroot.org>
