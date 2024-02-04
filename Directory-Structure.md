@@ -9,6 +9,7 @@ TODO improve this
 Path | Description
 -----|-------------
 /rtl | SystemVerilog RTL files (synthesizable)
+/rtl/common | Generally useful IP (not LETC specific, but used in LETC)
 /ide | IDE-specific files (ex. Vivado, Quartus)
 /verif | Files for verifying RTL (non-synthesizable)
 /verif/lib | Reusable SystemVerilog files in testbenches / for UVM purposes
