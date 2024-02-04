@@ -16,7 +16,7 @@ TODO group links into more categories
 - [Cora Z7 Reference Manual](https://digilent.com/reference/programmable-logic/cora-z7/reference-manual)
 
 # General Hardware
-- <https://en.wikipedia.org/wiki/16550_UART>
+- [16550 UART - Wikipedia](https://en.wikipedia.org/wiki/16550_UART)
 - [AXI Spec](http://www.gstitt.ece.ufl.edu/courses/fall15/eel4720_5721/labs/refs/AXI4_specification.pdf)
 
 # Linux
