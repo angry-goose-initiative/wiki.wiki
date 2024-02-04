@@ -1,4 +1,4 @@
-_This page describes how virtual memory works on our implementation_
+_This page describes how virtual memory works on our EEI
 
 # Overview
 - We use SV32 which is the only paging option for a 32-bit system
