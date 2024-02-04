@@ -1,4 +1,4 @@
-This page documents how to compile and run the Linux kernel on IRVE and LETC
+*This page documents how to compile and run the Linux kernel on IRVE and LETC.*
 
 # Common initial steps
 
