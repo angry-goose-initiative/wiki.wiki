@@ -95,6 +95,9 @@ _This page documents the behavior of all the CSRs in our implementation_
 - satp[21:0]: PPN
     - Physical page number of the root page table, i.e. its supervisor physical address divided by 4 KiB
 
+### mstatus
+0x300
+- Machine status register (low)
 
 
 
