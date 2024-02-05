@@ -50,7 +50,7 @@ A pte is partitioned as follows:
 
 <u>Step 1</u>
 
-Let _a_ = satp.PPN * 2<sup>12</sup>, and _i_ = 1. (satp must be active i.e. the system is in S-mode or U-mode)
+Let _a_ = [satp](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs)#satp).PPN * 2<sup>12</sup>, and _i_ = 1. (satp must be active i.e. the system is in S-mode or U-mode)
 
 <u>Step 2</u>
 
