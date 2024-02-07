@@ -1,4 +1,4 @@
-Conductor will be a tool that facilitates sending commands from a connected computer to LETCE.
+Conductor will be a tool that facilitates sending commands from a connected computer to LETC.
 
 # Requirements
 - A CLI tool that runs on a computer and can communicate using a serial port
@@ -6,8 +6,10 @@ Conductor will be a tool that facilitates sending commands from a connected comp
 ## Command ideas
 - Reset and pause execution
 - Pause execution
-- Step instruction
+- Step instruction (This may be difficult RTL-wise)
 - Read from a memory location
-- Read from the register file
-- Read the pc
-- Read the current instruction
+- Write a memory location
+- Load a binary/kernel from the host/the sd card
+- Read from the register file (This may be difficult RTL-wise)
+- Read the pc (This may be difficult RTL-wise)
+- Read the current instruction (This may be difficult RTL-wise)
