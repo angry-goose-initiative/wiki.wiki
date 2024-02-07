@@ -31,9 +31,6 @@
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 - [LETC Common IP](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Common-IP)
 
-## Linux
-- [Linux Boot Process](https://github.com/angry-goose-initiative/wiki/wiki/Linux-Boot-Process)
-
 ## Notes/Brainstorming
 - [Conductor Planning](https://github.com/angry-goose-initiative/wiki/wiki/Conductor-Planning)
 - [Timers & Counters](https://github.com/angry-goose-initiative/wiki/wiki/Timers-&-Counters)
