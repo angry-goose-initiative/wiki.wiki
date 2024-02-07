@@ -15,7 +15,7 @@
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
 
 ## IRVE/LETC Software Interface (EEI)
-- [Our RISC-V Implementation](https://github.com/angry-goose-initiative/wiki/wiki/Our-RISC%E2%80%90V-Implementation)
+- [General EEI Info](https://github.com/angry-goose-initiative/wiki/wiki/General-EEI-Info)
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 - [PMA & PMP](https://github.com/angry-goose-initiative/wiki/wiki/PMA-&-PMP)
