@@ -4,6 +4,7 @@
 - [Code Guidelines](https://github.com/angry-goose-initiative/wiki/wiki/Code-Guidelines)
 - [Useful Links](https://github.com/angry-goose-initiative/wiki/wiki/Useful-Links)
 - [Directory Structure](https://github.com/angry-goose-initiative/wiki/wiki/Directory-Structure)
+- [Terminology](https://github.com/angry-goose-initiative/wiki/wiki/Terminology)
 
 ## Guides
 - [Setting up the RISC‐V Toolchain](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain)
