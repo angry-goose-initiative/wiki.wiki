@@ -1,5 +1,7 @@
 _This page documents the behavior of all the CSRs in our implementation_
 
+TODO add wavedrom register diagrams for this
+
 ### sstatus
 0x100
 - Supervisor status register
