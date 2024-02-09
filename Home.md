@@ -4,7 +4,7 @@ Welcome to the Angry Goose Initiative (AGI) wiki!
 
 The goal of the AGI is to create a softcore RISC-V CPU that’s capable of running the Linux kernel!
 
-# IRVE
+# [IRVE](https://github.com/angry-goose-initiative/irve)
 
 **[IRVE](https://github.com/angry-goose-initiative/irve)** is the first step on our journey. The plan is to use it to better understand the RISC-V architecture (with a focus on Volume 2 in particular). **If you're interested messing around with the project, this is a great place to start!**
 
