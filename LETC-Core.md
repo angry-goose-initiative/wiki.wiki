@@ -1,5 +1,11 @@
 todo introduction
 
+F1/2, E1/2 TLB/cache brainstorming:
+
+Vivado SRAM has address registers at input, no registers at output. Synth tool recommends that there are output flops as well (making it two cycles of latency).
+
+Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address register of SRAM becomes output flop of F1/E1, output register of SRAM is output register of F2/E2.
+
 # Top LETC Core Diagram
 
 ![letc_core_top drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/9114e39c-4140-496b-a356-3bee4514a7ea)
