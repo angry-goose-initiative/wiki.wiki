@@ -15,3 +15,5 @@ Path | Description
 /verif/lib | Reusable SystemVerilog files in testbenches / for UVM purposes
 /verif/nonuvm | Designer (non-uvm) testbenches (for immediate testing and debugging purposes)
 /verif/uvm | Proper UVM testing framework
+/synth | Files to synthesize LETC
+/synth/subblock | Files to synthesize individual LETC sub-blocks and IP (out of context synthesis)
