@@ -17,7 +17,7 @@ TODO group links into more categories
 
 # General Hardware
 - [16550 UART - Wikipedia](https://en.wikipedia.org/wiki/16550_UART)
-- [AXI Spec](http://www.gstitt.ece.ufl.edu/courses/fall15/eel4720_5721/labs/refs/AXI4_specification.pdf)
+- [AXI Spec](https://developer.arm.com/documentation/ihi0022/hc/)
 
 # Linux
 - <https://buildroot.org>
