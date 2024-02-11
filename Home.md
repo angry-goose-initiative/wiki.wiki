@@ -40,27 +40,6 @@ We also maintain a fork of the kernel [here](https://github.com/angry-goose-init
 
 IRVE and RVSW both have each letter sounded out.
 
-hint: Updates were rejected because the tip of your current branch is behind
-hint: its remote counterpart. Integrate the remote changes (e.g.
-hint: 'git pull ...') before pushing again.
-hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-jzj@aurora:~/wd/tech/ece/2023/agi/letc/personal/jzj/refactor$ git pus h-f
-git: 'pus' is not a git command. See 'git --help'.
-
-The most similar commands are
-        push
-        pull
-jzj@aurora:~/wd/tech/ece/2023/agi/letc/personal/jzj/refactor$ git push -f
-Enumerating objects: 23, done.
-Counting objects: 100% (23/23), done.
-Delta compression using up to 6 threads
-Compressing objects: 100% (11/11), done.
-Writing objects: 100% (13/13), 3.81 KiB | 1.90 MiB/s, done.
-Total 13 (delta 6), reused 0 (delta 0), pack-reused 0
-remote: Resolving deltas: 100% (6/6), completed with 6 local objects.
-To github.com:angry-goose-initiative/letc.git
- + 9ea7576...822469f personal/jzj/refactor -> personal/jzj/refactor (forced update)
-
 LETC on the other hand is pronounced "let-see" or "letsy"!
 
 Conductor is, well, just the regular word lol.
