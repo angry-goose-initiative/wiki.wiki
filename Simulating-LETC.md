@@ -1,42 +1,75 @@
 This page describes how to create run simulations in order to experiment with and test
 LETC at full-chip, or a particular module/sub-block of LETC
 
-# Verilator
+# Non-UVM Testbenches
 
-## Prerequisites
+## Install a simulator
 
-1. You need to have Verilator installed with the relevant binaries in your PATH. See https://verilator.org/guide/latest/install.html on how to do this. Note you need a reasonably modern version of Verilator that has support for timing via C++ coroutines, since we depend on this to support pound delays in simulation.
+In order to simulate LETC you need a SystemVerilog-compatible simulator. At the moment we support the following three options:
 
-2. If you want to actually view waves that are dumped, you likely want to install [GTKWave](https://gtkwave.sourceforge.net/) as well.
+- [Verilator](https://verilator.org/guide/latest/install.html)
+- xsim from [Vivado](https://www.xilinx.com/support/download.html)
+- vsim, part of ModelSim/Questa (by Siemens, but you can likely get a free license if you install [Intel's Quartus Prime Lite](https://www.intel.com/content/www/us/en/products/details/fpga/development-tools/quartus-prime/resource.html) and register at their "[Self Serve Licensing Centre](https://licensing.intel.com/psg/s/)")
 
-## Non-UVM Testbenches
+Regardless of the simulator you choose, ensure the simulator binary (and relevant helper binaries it uses) are in your PATH.
 
-TODO this flow may be improved in the future with makefiles potentially and better code reuse
+For viewing waves, you can use the native viewers that are a part of xsim and vsim. Verilator doesn't have a waveviewer of its own, but you can use [GTKWave](https://gtkwave.sourceforge.net/) instead. You can also use GTKWave in place of the viewer for the other simulators if you prefer.
 
-Non-UVM testbenches can be found within the `verif/nonuvm` subdirectory of LETC.
+Then proceed onward!
 
-There are three scripts present: `compile.sh`, `run.sh`, and `waves.sh`. These
-compile the RTL and testbench into a simulator binary, run that binary, and open
-the waves with GTKWave respectively.
+## Running a testbench
 
-In each directory you'll also find a `..._tb.sv` file containing the testbench itself,
-an associated `.cpp` file used by Verilator to run the simulation, and potentially useful
-GTKWave save files which will pull up many relevant signals for you to inspect.
+`cd verif/nonuvm` to switch to the directory where all of the testbenches live.
+
+You can then do `make help` to see your options. It will look something like this:
+
+```
+This is the Makefile for running the non-UVM testbenches!
+
+Usage: make TBENCH=block/subdirs/tbench_folder SIMULATOR={verilator|xsim|vsim} WAVE_VIEWER={gtkwave|native} {compile|simulate|waves|clean}
+
+[...]
+```
+
+The only mandatory variable to specify is TBENCH. This is a path to the subdirectory containing the testbench to run, for example `common/fifo/fifo_0r1w`.
+
+SIMULATOR defaults to `verilator` and WAVE_VIEWER to `gtkwave` by default.
+
+Four options are available. `compile` compiles the sub-block or IP into a simulator binary. `simulate` actually runs the simulation. `waves` opens the resulting waveform dump in the wave viewer you specify. And lastly `clean` removes all build artifacts.
+
+Example:
+
+```
+$ make TBENCH=common/fifo/fifo_0r1w SIMULATOR=xsim WAVE_VIEWER=gtkwave waves
+make[1]: Entering directory './common/fifo/fifo_0r1w'
+Compiling testbench: common/fifo/fifo_0r1w
+Top module: fifo_0r1w_tb
+[...]
+Finished compiling testbench: common/fifo/fifo_0r1w
+Simulating testbench: common/fifo/fifo_0r1w
+[...]
+Finished simulating testbench: common/fifo/fifo_0r1w
+Waves output: ./common/fifo/fifo_0r1w/build/xsim_waves.vcd
+Viewing testbench waves for testbench: common/fifo/fifo_0r1w
+[...]
+```
+
+And GTKWave will open after the simulation generates the dump.
+
+## Creating a new testbench
 
 If you want to create your own non-UVM testbench (which is really useful in particular for
-quickly iterating on a design of a particular block) simply copy an existing one and modify
+quickly iterating on a design of a particular block) simply copy an existing folder containing one and modify
 the files as appropriate.
 
-## UVM Testbenches
+In particular, the bare minimum you'll want to copy is the `Makefile` and testbench verilog from an
+existing block. Then you can simply modify the `Makefile` with the name of our testbench module, and
+a list of all RTL files that need to be compiled in. Lastly modify the testbench to work with your
+DUT and BOOM!
 
-Verilator does not support UVM at present.
+That's it! The `verif/nonuvm/Makefile` makefile will automatically work with your setup: all you need
+to do is specify the relative path to the folder where your Makefile and testbench are for the TBENCH variable!
 
-# Vivado
-
-## Non-UVM Testbenches
-
-TODO
-
-## UVM Testbenches
+# UVM
 
 TODO
