@@ -10,6 +10,7 @@
 - [Setting up the RISC‐V Toolchain](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain)
 - [Setting up LETC in Vivado & Vitis](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-LETC-in-Vivado-&-Vitis)
 - [Simulating LETC](https://github.com/angry-goose-initiative/wiki/wiki/Simulating-LETC)
+- [Synthesizing LETC](https://github.com/angry-goose-initiative/wiki/wiki/Synthesizing-LETC)
 - [Linux shenanigans](https://github.com/angry-goose-initiative/wiki/wiki/Linux-shenanigans)
 - [Creating a Test Program](https://github.com/angry-goose-initiative/wiki/wiki/Creating-a-Test-Program)
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
