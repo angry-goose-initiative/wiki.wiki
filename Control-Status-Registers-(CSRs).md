@@ -63,7 +63,7 @@ TODO add wavedrom register diagrams for this
 - Supervisor (trap) cause register
 - When a trap is taken into S-mode (from S-mode or U-mode), scause is written with a code indicating which event that caused the trap
 - Can also be written by software
-- scause[31]: Interrupt bit, set if the trap was caused by interrupt
+- scause\[31]: Interrupt bit, set if the trap was caused by interrupt
 - scause[31:0]: Exception code
     - This field is required to hold values 0-31 so scause[4:0] must be writable but the other bits don’t have to be thus we will make scause[31:5] read-only 0
 
@@ -86,7 +86,7 @@ TODO add wavedrom register diagrams for this
 ### satp
 0x180
 - Supervisor address translation and protection
-- satp[31]: MODE
+- satp\[31]: MODE
     - Selects the current address-translation scheme
     - 0 means bare (no translation or protection)
     - 1 means Sv32 (Page-based 32-bit virtual addressing)
@@ -100,7 +100,13 @@ TODO add wavedrom register diagrams for this
 ### mstatus
 0x300
 - Machine status register (low)
-
+- mstatus[31]: SD
+    - Read-only and set if FS, VS, or XS is set to 11. Since those are read-only 0, this will also be read-only 0
+- mstatus[30:23]: WPRI (read-only 0)
+- mstatus[22]: TSR
+    - Trap SRET
+    - When this field is set, attempts to execute SRET while operating in S-mode will raise an illegal instruction exception
+- 
 
 
 
