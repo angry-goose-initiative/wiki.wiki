@@ -2,7 +2,11 @@ This page documents possible relevant timing considerations for LETC and how the
 
 Discussion may be general or specific to the AMD/Xilinx Zync 7000 series FPGA that LETC is targeting.
 
+# Upper Limits
+
 Useful reference for FPGA limits: https://docs.xilinx.com/v/u/en-US/ds187-XC7Z010-XC7Z020-Data-Sheet
+
+Glancing through this document, since we're running LETC entirely on a single clock domain, it appears that the bottleneck in terms of frequency is the speed of the AXI connection between PS and PL of 250 MHz (-1 speed grade). Other things like the BRAM and other structures can run much faster. So this seems like an ideal target to try to strive for.
 
 # Bulk Memories
 
