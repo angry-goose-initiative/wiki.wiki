@@ -28,7 +28,7 @@ We've attempted to lessen the impact by implementing a 6-stage pipelined design.
 
 The problem however is that the location of the latency of the memory is at the front of the memory rather than the end as shown:
 
-todo
+![simplified_bram_model drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/6ed605ce-b5fb-4fb0-b1c3-f00fcce1257c)
 
 This is potentially an issue, particularly between the Fetch 2 and Decode stages. Instead of the pipeline stage boundary being between F2 and Decode, the nearest one will instead lie between F1 and F2! This means we will have a long path from the output of the L1I$ address registers, through the BRAM, through Decode's register file, into the flop stage between Decode and E1. This may be problematic...
 
