@@ -2,6 +2,8 @@ This page documents possible relevant timing considerations for LETC and how the
 
 Discussion may be general or specific to the AMD/Xilinx Zync 7000 series FPGA that LETC is targeting.
 
+Useful reference for FPGA limits: https://docs.xilinx.com/v/u/en-US/ds187-XC7Z010-XC7Z020-Data-Sheet
+
 # Bulk Memories
 
 LETC requires bulk amounts of state for the following purposes:
@@ -44,5 +46,9 @@ Regardless of what we choose, we may also need to implement something similar fo
 ## Decision
 
 Not yet decided...
+
+# Resets
+
+Although I'm used to async resets, in LETC synchronous resets should be preferred as AMD claims they are more efficient. Certain blocks like the DSPs (which we may use to help implement the M extension) also only synchronous so failure to use such reset types may result in them failing to be inferred.
 
 # TODO others
