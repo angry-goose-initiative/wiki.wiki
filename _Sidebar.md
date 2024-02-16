@@ -31,6 +31,7 @@
 - [LETC Matrix](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Matrix)
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 - [LETC Common IP](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Common-IP)
+- [LETC Core Pipeline Timing Considerations](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Pipeline-Timing-Considerations)
 
 ## Notes/Brainstorming
 - [Conductor Planning](https://github.com/angry-goose-initiative/wiki/wiki/Conductor-Planning)
