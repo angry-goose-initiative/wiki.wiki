@@ -43,6 +43,7 @@ Although BRAMs can have as low as one cycle of latency if you just use the manda
 Possible ideas include:
 - Just using the optional output flops on the output of the L1I$, not on the ITLB. The input flops to the L1I$ will act in the place of the output flops to the ITLB, still easing its timing closure (though not as much as if we used the ITLB's output flops), and the L1I$ output flops will serve as the boundary between F2 and D. We then mask the latency of the ITLB by setting the address and the PC "in parallel" assuming this doesn't cause any functional problems.
 - If the above idea does cause functional problems, switch out the ITLB to use Slice LUTs as memory instead of using BRAM. This allows us combinational reads and should resolve the problem.
+- Add another tier to the cache hierarchy with Slice LUTs as memory, backed by the larger BRAMs.
 - Alternatively, redesign the pipeline with more stages.
 
 Regardless of what we choose, we may also need to implement something similar for data accesses.
