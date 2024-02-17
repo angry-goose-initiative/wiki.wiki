@@ -13,3 +13,7 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 # Register File
 
 ![letc_core_rf drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/10645ca3-9462-46cc-9556-72977485a25a)
+
+# AXI FSM
+
+![letc_core_axi_fsm drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/1b869b9a-89d1-4d0e-a039-adcfbbdfb2e8)
