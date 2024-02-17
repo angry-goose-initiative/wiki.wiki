@@ -23,7 +23,7 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
 # Requirements/Goals
 
 - LETC Core
-  - 30MHz performance target with average CPI of 1.5 (assuming cache and TLB hits) **THIS WILL LIKELY CHANGE**
+  - 250MHz performance target with average CPI of 1.5 (assuming cache and TLB hits) **THIS WILL LIKELY CHANGE**
   - RV32IMAZicsrZifencei, but leniency of implementing certain CSRs and instructions in M-mode code.
     - We should strive to at least do multiplication in hardware. See the EEI for what we finally end up doing
   - Single hart, very basic branch prediction (static even)
