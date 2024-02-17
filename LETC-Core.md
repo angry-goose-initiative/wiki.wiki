@@ -16,4 +16,4 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 
 # AXI FSM
 
-![letc_core_axi_fsm drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/1b869b9a-89d1-4d0e-a039-adcfbbdfb2e8)
+![letc_core_axi_fsm drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/429d4236-9ddd-46e0-a68d-a2c4d7bdfd8b)
