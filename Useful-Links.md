@@ -16,6 +16,7 @@ TODO group links into more categories
 - [Zync 7000 TRM](https://docs.xilinx.com/r/en-US/ug585-zynq-7000-SoC-TRM)
 - [Cora Z7 Reference Manual](https://digilent.com/reference/programmable-logic/cora-z7/reference-manual)
 - [FPGA Data Sheet](https://docs.xilinx.com/v/u/en-US/ds187-XC7Z010-XC7Z020-Data-Sheet)
+- [MIO/EMIO/Dedicated PS IO/Dedicated PL IO](https://docs.xilinx.com/r/en-US/ug1085-zynq-ultrascale-trm/Signals-Interfaces-and-Pins)
 
 # General Hardware
 - [16550 UART - Wikipedia](https://en.wikipedia.org/wiki/16550_UART)
