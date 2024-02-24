@@ -13,3 +13,4 @@ Conductor will be a tool that facilitates sending commands from a connected comp
 - Read from the register file (This may be difficult RTL-wise)
 - Read the pc (This may be difficult RTL-wise)
 - Read the current instruction (This may be difficult RTL-wise)
+- Potentially option to reprogram the PL with a new bitstream on the fly? So we don't have to reload conductor or anything, enabling faster iteration/testing
