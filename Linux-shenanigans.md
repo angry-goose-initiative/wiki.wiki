@@ -75,7 +75,7 @@ To step through the kernel with GDB, do
 
 1. `./scripts/irvegdb_mmode_linux.sh path/to/linux/arch/riscv/boot/Image path/to/linux/vmlinux`
 
-The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0xC0000000, the entry point of the kernel.
+The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0x80000000, the entry point of the kernel.
 
 
 ## S-Mode Kernel
