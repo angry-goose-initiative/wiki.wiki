@@ -1,5 +1,3 @@
-Welcome to the Angry Goose Initiative (AGI) wiki!
-
 # So what is AGI?
 
 The goal of the project is to create a softcore RISC-V CPU that’s capable of running the Linux kernel!
