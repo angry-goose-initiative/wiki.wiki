@@ -32,3 +32,7 @@ Conductor will be a tool that facilitates sending commands from a connected comp
 - If Nack, the Nack reason byte
 - If Ack, any command specific data
 - End of transmission byte
+
+### Commands
+#### SYNC
+
