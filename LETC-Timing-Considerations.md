@@ -56,4 +56,8 @@ Not yet decided...
 
 Although I'm used to async resets, in LETC synchronous resets should be preferred as AMD claims they are more efficient. Certain blocks like the DSPs (which we may use to help implement the M extension) also only synchronous so failure to use such reset types may result in them failing to be inferred.
 
+# DSP/Multipliers
+
+In testing, while we could barely scrape by at 250 MHz with only 4 DSP multiplier pipeline stages to implement RISC-V multiplication instructions, given this will be sitting outside of the main LETC Core pipeline anyways, it makes sense to use all 5 stages (one input latency stage and 4 for the multiplication).
+
 # TODO others
