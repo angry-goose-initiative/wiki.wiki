@@ -26,11 +26,7 @@ The `riscv32-unknown-elf-` tools are the Newlib variants and, as stated previous
 
 With that we are ready to proceed!
 
-# IRVE
-
-## M-Mode Kernel
-
-### Automated Compilation (Recommended
+## Automated Compilation (Recommended)
 
 The repo https://github.com/angry-goose-initiative/build-linux contains helper thingamabobs to
 aid in compiling the Linux kernel.
@@ -43,29 +39,45 @@ aid in compiling the Linux kernel.
 
 4. `cmake ..`
 
-5. `make irve-nommu-kernel`
+You're now set to automatically build either the S-Mode/MMU or M-Mode/NOMMU kernels for either IRVE or LETC!
 
-The results will be in `build-linux/kernel/irve-nommu`. You'll likely be interested in
+# IRVE
+
+## Automated Compilation
+
+### S-Mode Kernel
+
+After following the common steps, do `make irve-mmu-kernel`.
+
+After a bit of waiting the results will be in `build-linux/kernel/irve-mmu`. You'll likely be interested in
+`build-linux/kernel/irve-mmu/arch/riscv/boot/Image` and
+`build-linux/kernel/irve-mmu/vmlinux`
+
+### M-Mode Kernel
+
+After following the common steps, do `make irve-nommu-kernel`.
+
+After a bit of waiting the results will be in `build-linux/kernel/irve-nommu`. You'll likely be interested in
 `build-linux/kernel/irve-nommu/arch/riscv/boot/Image` and
 `build-linux/kernel/irve-nommu/vmlinux`
 
-TODO this will be repo will be improved in the future to support `make clean` via CMake and other fixes
+## Running the kernel
 
-### Manual Compilation (Optional)
+We have scripts in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software, from the root of that repo do the following:
 
-1. Do `git clone https://github.com/angry-goose-initiative/linux`. This is our modified fork of the Linux kernel used by AGI projects.
+### S-Mode
 
-2. Do `git switch irve-nommu` to switch to the IRVE m-mode version of our kernel.
+1. `./scripts/irve_smode_linux.sh path/to/linux/arch/riscv/boot/Image`
 
-3. Choose a linux config file from the `build-linux` repo and copy it to `.config` in the root of the `linux` repo.
+With any luck you should see the `OGSBI` RVSW bootloader and SBI implementation run, followed by kernel messages!
 
-4. Optionally tweak the config yourself with `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- xconfig` to use the graphical Qt interface.
+To step through the kernel with GDB, do
 
-5. To actually cross-compile the kernel, do `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- all -j <number of threads here>`
+1. `./scripts/irvegdb_smode_linux.sh path/to/linux/arch/riscv/boot/Image path/to/linux/vmlinux`
 
-### Running the kernel
+The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0x80000000, the entry point of the kernel (before it enables paging).
 
-We have a script in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software, from the root of that repo do the following:
+### M-Mode
 
 1. `./scripts/irve_mmode_linux.sh path/to/linux/arch/riscv/boot/Image`
 
@@ -77,11 +89,6 @@ To step through the kernel with GDB, do
 
 The raw binary `Image` is loaded by IRVE, and the symbol-containing `vmlinux` provides debugging symbols to GDB. Execution should pause at 0x80000000, the entry point of the kernel.
 
-
-## S-Mode Kernel
-
-TODO at the moment smode is broken, this is a high priority to support
-
 # LETC
 
 ## M-Mode Kernel
@@ -91,3 +98,15 @@ TODO
 ## S-Mode Kernel
 
 TODO
+
+# Manual Compilation (Optional)
+
+1. Do `git clone https://github.com/angry-goose-initiative/linux`. This is our modified fork of the Linux kernel used by AGI projects.
+
+2. Do `git switch <branch name>` to switch to the version of our kernel you are interested in. This is likely one of `irve-mmu`, `irve-nommu`, `letc-mmu`, or `letc-nommu`.
+
+3. Choose a Linux config file from the `build-linux` repo under `build-linux/kernel/config/` and copy it to `.config` in the root of the `linux` repo.
+
+4. Optionally tweak the config yourself with `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- xconfig` to use the graphical Qt interface (what I prefer). You can substitute this with `menuconfig` or other config options if you prefer/don't have Qt libraries installed.
+
+5. To actually cross-compile the kernel, do `make ARCH=riscv CROSS_COMPILE=riscv32-unknown-linux-gnu- all -j <number of threads here>`
