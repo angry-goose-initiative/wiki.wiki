@@ -63,7 +63,7 @@ After a bit of waiting the results will be in `build-linux/kernel/irve-nommu`. Y
 
 ## Running the kernel
 
-We have scripts in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software, from the root of that repo do the following:
+We have scripts in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software (this means you will need the Newlib RISC-V toolchain as well), from the root of that repo do the following:
 
 ### S-Mode
 
