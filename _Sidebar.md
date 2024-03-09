@@ -14,6 +14,7 @@
 - [Linux shenanigans](https://github.com/angry-goose-initiative/wiki/wiki/Linux-shenanigans)
 - [Creating a Test Program](https://github.com/angry-goose-initiative/wiki/wiki/Creating-a-Test-Program)
 - [Using GDB with IRVE](https://github.com/angry-goose-initiative/wiki/wiki/Using-GDB-with-IRVE)
+- [Cross Compiling Manually](https://github.com/angry-goose-initiative/wiki/wiki/Cross-Compiling-Manually)
 
 ## IRVE/LETC Software Interface (EEI)
 - [General EEI Info](https://github.com/angry-goose-initiative/wiki/wiki/General-EEI-Info)
