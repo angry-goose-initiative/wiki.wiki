@@ -7,7 +7,7 @@
 - [Terminology](https://github.com/angry-goose-initiative/wiki/wiki/Terminology)
 
 ## Guides
-- [Setting up the RISC‐V Toolchain](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain)
+- [Setting up the RISC‐V Toolchain](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain-(Bare-Metal))
 - [Setting up LETC in Vivado & Vitis](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-LETC-in-Vivado-&-Vitis)
 - [Simulating LETC](https://github.com/angry-goose-initiative/wiki/wiki/Simulating-LETC)
 - [Synthesizing LETC](https://github.com/angry-goose-initiative/wiki/wiki/Synthesizing-LETC)
