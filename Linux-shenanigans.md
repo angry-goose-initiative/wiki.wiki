@@ -13,6 +13,8 @@ dynamic linking errors pertaining to "vDSO" (used to speed up certain system cal
 However, **you must have both toolchains installed simultaneously** so you can compile
 both compile the kernel/userspace programs and bare metal software!
 
+So first follow the instructions [here](https://github.com/angry-goose-initiative/wiki/wiki/Setting-up-the-RISC%E2%80%90V-Toolchain-(Bare-Metal)) to install the Newlib toolchain, and then the ones below to install the glibc one!
+
 1. Do `git clone https://github.com/riscv-collab/riscv-gnu-toolchain.git`
 
 2. `cd` into the directory that was cloned
