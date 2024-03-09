@@ -73,7 +73,11 @@ Note that unlike the S-Mode kernel, at the moment no initramfs is present, so th
 
 ## Running the kernel
 
-We have scripts in the `irve` repo to simplify this! Assuming you've already compiled IRVE with RVSW software (this means you will need the Newlib RISC-V toolchain as well), from the root of that repo do the following:
+We have scripts in the `irve` repo to simplify this!
+
+**IMPORTANT: You must compile IRVE in Release mode with `cmake -DCMAKE_BUILD_TYPE=Release ..` instead of just `cmake ..`.** Things will work in debug mode, however it will take minutes for the kernel to boot and there will be constant verbose debug messages.
+
+Assuming you've already [compiled IRVE with RVSW software](https://github.com/angry-goose-initiative/wiki/wiki/Quickstart:-Running-Hello-World-on-IRVE) (this means you will need the Newlib RISC-V toolchain as well), from the root of that repo do one of the following:
 
 ### S-Mode
 
