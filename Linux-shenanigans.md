@@ -7,10 +7,10 @@
 To compile the Linux kernel for a RISC-V platform, you need to install a toolchain.
 
 We use https://github.com/riscv-collab/riscv-gnu-toolchain. Unlike with RVSW software,
-you **must not** use the Newlib version of the toolchain, otherwise you will get
+for the kernel we can't use the Newlib version of the toolchain, otherwise you will get
 dynamic linking errors pertaining to "vDSO" (used to speed up certain system calls).
 
-Thankfully though, you can have both toolchains installed simultaneously so you can
+However, **you must have both toolchains installed simultaneously** so you can compile
 both compile the kernel/userspace programs and bare metal software!
 
 1. Do `git clone https://github.com/riscv-collab/riscv-gnu-toolchain.git`
@@ -19,10 +19,10 @@ both compile the kernel/userspace programs and bare metal software!
 
 3. Do `./configure --prefix=/path/to/non/conflicting/prefix/dir --with-arch=rv32ima --with-abi=ilp32`
 
-4. Do `make linux -j <number of threads here>` to actually compile and install the toolchain
+4. Do `make linux -j <number of threads here>` to actually compile and install the toolchain (not just `make` as that will give you the Newlib version).
 
-5. Ensure all of the `riscv32-unknown-linux-gnu-` tools, contained within the `bin` subdirectory of your prefix, are in your PATH.
-The `riscv32-unknown-elf-` tools are the Newlib variants and, as stated previously **won't work for compiling the kernel**
+5. Ensure all of the `riscv32-unknown-linux-gnu-` tools, contained within the `bin` subdirectory of your prefix, are in your `PATH`.
+The `riscv32-unknown-elf-` tools are the Newlib variants, and must be in your `PATH` as well!
 
 With that we are ready to proceed!
 
@@ -50,6 +50,8 @@ You'll see that there is already a directory structure there that looks similar 
 After doing this and following the common steps, do `make kernel/irve-mmu/arch/riscv/boot/Image`. Add `-j <# of threads>` to speed up the process!
 
 This will fetch the required git modules, and also build `busybox` if it hasn't been built already, which provides command line tools.
+
+It will also build IRVE again in inception mode so you can run IRVE in IRVE! :)
 
 Then the kernel will be compiled, with initramfs contents taken from `initramfs/contents/`!
 
