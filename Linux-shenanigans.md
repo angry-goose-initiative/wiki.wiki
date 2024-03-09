@@ -35,10 +35,6 @@ aid in compiling the Linux kernel.
 
 2. `cd` into the directory that was cloned
 
-3. `mkdir build` and `cd` into it
-
-4. `cmake ..`
-
 You're now set to automatically build either the S-Mode/MMU or M-Mode/NOMMU kernels for either IRVE or LETC!
 
 # IRVE
@@ -47,19 +43,29 @@ You're now set to automatically build either the S-Mode/MMU or M-Mode/NOMMU kern
 
 ### S-Mode Kernel
 
-After following the common steps, do `make irve-mmu-kernel`.
+Put any additional files you want to access in the booted environment under `initramfs/contents/`.
 
-After a bit of waiting the results will be in `build-linux/kernel/irve-mmu`. You'll likely be interested in
+You'll see that there is already a directory structure there that looks similar to a regular Linux file system.
+
+After doing this and following the common steps, do `make kernel/irve-mmu/arch/riscv/boot/Image`. Add `-j <# of threads>` to speed up the process!
+
+This will fetch the required git modules, and also build `busybox` if it hasn't been built already, which provides command line tools.
+
+Then the kernel will be compiled, with initramfs contents taken from `initramfs/contents/`!
+
+You'll likely be interested in
 `build-linux/kernel/irve-mmu/arch/riscv/boot/Image` and
 `build-linux/kernel/irve-mmu/vmlinux`
 
 ### M-Mode Kernel
 
-After following the common steps, do `make irve-nommu-kernel`.
+After following the common steps, do `make kernel/irve-nommu/arch/riscv/boot/Image`. Add `-j <# of threads>` to speed up the process!
 
 After a bit of waiting the results will be in `build-linux/kernel/irve-nommu`. You'll likely be interested in
 `build-linux/kernel/irve-nommu/arch/riscv/boot/Image` and
 `build-linux/kernel/irve-nommu/vmlinux`
+
+Note that unlike the S-Mode kernel, at the moment no initramfs is present, so this isn't that useful except to watch the kernel boot (and then panic due to there not being a root filesystem).
 
 ## Running the kernel
 
@@ -70,6 +76,8 @@ We have scripts in the `irve` repo to simplify this! Assuming you've already com
 1. `./scripts/irve_smode_linux.sh path/to/linux/arch/riscv/boot/Image`
 
 With any luck you should see the `OGSBI` RVSW bootloader and SBI implementation run, followed by kernel messages!
+
+You then should be dropped into a shell prompt where you can begin to mess around with things!
 
 To step through the kernel with GDB, do
 
