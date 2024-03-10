@@ -35,4 +35,10 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
   - todo
 
 todo others
-  
+
+# Division of Memory Access Responsiblity
+
+- Virtual addresses are NEVER a concept outside of the Core. The core only every requests read or write accesses to PHYSICAL address
+- L1 caching is NEVER a concept outside of the Core. The requests that the core makes to the matrix do not indicate whether it is interacting with a cache inside.
+- The core should have a way to make uncached accesses to MMIO memory that bypass the L1 cache.
+- The matrix should NEVER cache access to MMIO devices in a L2 sense. Memories, due to not having side effects, may employ a L2 cache (ex. the one in the PL that is backing the DRAM controller)
