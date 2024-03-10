@@ -29,6 +29,12 @@ TODO group links into more categories
 
 # General Embedded Development
 
+todo
+
+# Legacy Information
+
+- [Old Google Doc we used to use for planning](https://docs.google.com/document/d/1HeZ4l5OxooQuh2kdJ1o-uWJXWzGPsVntSPlf_ByFmWA/edit?usp=sharing)
+
 # To Organize
 - <https://gts3.org/2017/cross-kernel.html>
 - <https://www.sifive.com/blog/all-aboard-part-6-booting-a-risc-v-linux-kernel>
