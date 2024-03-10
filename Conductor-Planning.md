@@ -16,8 +16,8 @@ Conductor is a project to help/control LETC and consists of two parts:
 
 ## Conductor UART Protocol
 ### Command Steps
-- Controller sends full command
-- Subordinate sends ACK and any needed data or sends NACK
+- Conductor CLI sends full command
+- Conductor ARM sends ACK and any needed data or sends NACK
 ### Command structure
 - Start of transmission byte
 - Command byte
