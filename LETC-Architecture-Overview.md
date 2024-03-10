@@ -34,7 +34,22 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
 - LETC Matrix
   - todo
 
-todo others
+# Emulated/Skipped RISC-V Features
+
+These features will not be natively implemented in hardware. Rather they will be emulated by m-mode software running on LETC.
+
+- Division instructions that are part of the RISC-V M extension.
+- Potentially certain variants of the high mutliply instructions depending on how picky Vivado's DSP inference is.
+- Several CSRs, including: TBD
+- Potentially the CLINT? It is only needed for the m-mode kernel for timer interrupts. For the s-mode kernel we could just do something non-standard with CSRs
+- Potentially certain instructions in the A extension if feasible. Ideally we could emulate all of them, probably we can get away with just handling lr and sc.
+- TODO others?
+
+These features will not be natively implemented in hardware, nor will they be emulated as they are only relevant to m-mode software (which we have complete control over) and not s-mode Linux
+
+- PMP registers / regions
+- Standard debug registers
+- TODO others?
 
 # Division of Memory Access Responsiblity
 
