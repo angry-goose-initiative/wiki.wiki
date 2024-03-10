@@ -39,6 +39,10 @@ aid in compiling the Linux kernel.
 
 You're now set to automatically build either the S-Mode/MMU or M-Mode/NOMMU kernels for either IRVE or LETC!
 
+## This is a pain, do you guys have a precompiled kernel I could just use?
+
+Sure! Skip all of this second-toolchain-automated-compilation nonsense by downloading the kernel image file attached to our [IRVE 1.0.0 release](https://github.com/angry-goose-initiative/irve/releases/tag/v1.0.0)
+
 # IRVE
 
 ## Automated Compilation
