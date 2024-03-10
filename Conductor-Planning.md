@@ -1,8 +1,7 @@
-Conductor is a project to help/control LETC.
-
-# Requirements
-- A CLI tool that runs on a personal computer and can communicate using a serial port
-- Software running on the Cora Z7 ARM core receives commands and performs the specified operation
+# Overview
+Conductor is a project to help/control LETC and consists of two parts:
+- A CLI tool that runs on a personal computer
+- Software running on the Cora Z7 ARM core receives commands from the CLI and performs the specified operation. This software also performs any initialization required for LETC.
 ## Command ideas
 - Reset and pause execution
 - Pause execution
