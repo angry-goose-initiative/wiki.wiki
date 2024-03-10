@@ -1,4 +1,4 @@
-Conductor will be a tool that facilitates sending commands from a connected computer to LETC.
+Conductor is a project to help/control LETC.
 
 # Requirements
 - A CLI tool that runs on a computer and can communicate using a serial port
