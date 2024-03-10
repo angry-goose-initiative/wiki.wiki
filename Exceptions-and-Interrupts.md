@@ -14,6 +14,10 @@
 |9|Read mtvec and set the PC to the relevant address|Read stvec and set the PC to the relevant address|
 |10|MRET|SRET|
 |11|Update mstatus again: MIE gets the value of MPIE|Update sstatus again: SIE gets the value of SPIE|
-
+|12|The privilege mode goes back to the value in MPP|The privilege mode goes back to the value in SPP|
+|13|MPP is set to the least-privilidged mode the hardware supports (helps to identify software bugs, not of significance in and of itself)|SPP is set to the least-privilidged mode the hardware supports (helps to identify software bugs, not of significance in and of itself)|
+|14|If the MRET was back to S mode or U mode (not M), MPRV becomes 0|MPRV becomes 0|
+|15|Set the PC to the value in the mepc register|Set the PC to the value in the sepc register|
 
 # Interrupts
+todo
