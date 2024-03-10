@@ -19,7 +19,7 @@
 
 ## IRVE/LETC Software Interface (EEI)
 - [General EEI Info](https://github.com/angry-goose-initiative/wiki/wiki/General-EEI-Info)
-- [Exceptions](https://github.com/angry-goose-initiative/wiki/wiki/Exceptions)
+- [Exceptions and Interrupts](https://github.com/angry-goose-initiative/wiki/wiki/Exceptions-and-Interrupts)
 - [Memory Map](https://github.com/angry-goose-initiative/wiki/wiki/Memory-Map)
 - [Virtual Memory](https://github.com/angry-goose-initiative/wiki/wiki/Virtual-Memory)
 - [PMA & PMP](https://github.com/angry-goose-initiative/wiki/wiki/PMA-&-PMP)
