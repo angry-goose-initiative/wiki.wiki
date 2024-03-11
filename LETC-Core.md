@@ -8,7 +8,7 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 
 # Top LETC Core Diagram
 
-![letc_core_top drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/9114e39c-4140-496b-a356-3bee4514a7ea)
+![letc_core_top-v0 6 0 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/c56e9117-f1b0-4bbb-811a-abd3418e4382)
 
 # Register File
 
