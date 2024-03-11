@@ -5,7 +5,7 @@ TODO add wavedrom register diagrams for this
 ### sstatus
 0x100
 - Supervisor status register
-- This register is a restricted view of mstatus
+- This register is a restricted view of [mstatus]()
 - sie[23:20, 17, 12:11, 7, 3] are restricted (read-only 0)
 - See mstatus for what the fields mean
 
