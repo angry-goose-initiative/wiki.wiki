@@ -18,7 +18,7 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
 
 # Top Level Block Diagram
 
-![letc_fc drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/6629c00e-93e2-4735-9911-9f51e2992cd5)
+![letc_fc-v0 6 0 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/25dd7637-e138-447f-b452-b24d66dddf75)
 
 # Requirements/Goals
 
