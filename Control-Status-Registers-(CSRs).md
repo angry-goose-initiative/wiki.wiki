@@ -6,7 +6,7 @@ TODO add wavedrom register diagrams for this
 0x100
 - Supervisor status register
 - This register is a restricted view of [mstatus](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs)#mstatus)
-- sie[23:20, 17, 12:11, 7, 3] are restricted (read-only 0)
+- mstatus[23:20, 17, 12:11, 7, 3] are restricted (read-only 0)
 
 ### sie
 0x104
