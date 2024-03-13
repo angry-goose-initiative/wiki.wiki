@@ -2,7 +2,7 @@ This page details the LETC/Conductor boot flow.
 
 # Description
 
-Shortly after the board powers on, its 50MHz crystal oscillator starts up. Soon after the Ethernet PHY's PLL (on the board) locks onto this clock and generates a 125MHz clock output, which is connected to a PL clock pin.
+Shortly after the board powers on, its 50MHz crystal oscillator starts up. Soon after the Ethernet PHY's PLL (on the board) locks onto this clock and generates a 125MHz clock output, which is connected to a PL clock pin. This clock is not software controllable and thus is only of use for debugging purposes.
 
 Additionally the 50MHz clock is fed directly into the PS clock input and, once a computer is attached, it can program the OCM with Conductor ARM.
 
