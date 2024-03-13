@@ -8,9 +8,15 @@ Additionally the 50MHz clock is fed directly into the PS clock input and, once a
 
 Conductor ARM begins and performs basic init, in particular setting up UART 0. It then waits for Conductor CLI to handshake and attach to it. Shortly after the Conductor CLI will boot and also look for Conductor ARM. The two will handshake and PL and main peripheral configuration will begin.
 
-Conductor CLI is mostly idle during this time, save from servicing Conductor ARM requests and potentially prompting the user for files to load. On the other hand, Conductor ARM is busy at work configuring additional peripherals, the DRAM controller and PHY, and programming the PL with a bitstream. Once the DRAM subsystem is initialized it programs DRAM with the appropriate memory contents for LETC to use.
+Conductor CLI is mostly idle during this time, save from servicing Conductor ARM requests and potentially prompting the user for files to load. On the other hand, Conductor ARM is busy at work configuring additional peripherals, the DRAM controller and PHY, and programming the PL with a bitstream. Once the DRAM subsystem is initialized it programs DRAM with the appropriate memory contents for LETC to use. Interfaces between the PS and PL **SHOULD NOT YET BE CONFIGURED**.
 
-Now comes the tricky bit: managing LETC clocks and resets, and configuring PS-PL interfaces. **The order of operations here is VITALLY IMPORTANT to avoid issues**. TODO
+Now comes the tricky bit: managing LETC clocks and resets, and configuring PS-PL interfaces. **The order of operations here is VITALLY IMPORTANT to avoid issues**.
+
+To start, Conductor ARM should configure the clock controller to enable `FCLK_CLK0` and set `FCLK_RESET0_N` to 0. It is not vitally critical which of these occurs first. However, once the clock is running at 250 MHz and `FCLK_RESET0_N` is 0, **Conductor ARM must wait, at minimum, 4 `FCLK_CLK0` clock cycles before beginning to configure PS-PL interfaces.** It is recommended that it wait significantly more than this (more time doesn't hurt).
+
+Why is this? Until LETC is reset, the PL **should not be able to interact with any part of the PS whatsoever**. This includes both before and after the PL is configured, as during the time before reset LETC's registers may have powered up in an unknown state. LETC may therefore behave erratically, potentially clobbering DRAM and writing nonsense to Conductor ARM's memory and PS peripherals.
+
+Once PS-PL interfaces are configured, it is safe to now set `FCLK_RESET0_N` to 1. Shortly after this LETC should begin executing instructions!
 
 # Timing Diagram
 
