@@ -37,5 +37,6 @@
 - [LETC Timing Considerations](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Timing-Considerations)
 
 ## Notes/Brainstorming
+- [LETC/Conductor Boot Flow](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Conductor-Boot-Flow)
 - [Conductor Planning](https://github.com/angry-goose-initiative/wiki/wiki/Conductor-Planning)
 - [Timers & Counters](https://github.com/angry-goose-initiative/wiki/wiki/Timers-&-Counters)
