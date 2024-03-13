@@ -8,7 +8,11 @@ Additionally the 50MHz clock is fed directly into the PS clock input and, once a
 
 Conductor ARM begins and performs basic init, in particular setting up UART 0. It then waits for Conductor CLI to handshake and attach to it. Shortly after the Conductor CLI will boot and also look for Conductor ARM. The two will handshake and PL and main peripheral configuration will begin.
 
-Conductor CLI is mostly idle during this time, save from servicing Conductor ARM requests and potentially prompting the user for files to load. On the other hand, Conductor ARM is busy at work configuring additional peripherals, the DRAM controller and PHY, and programming the PL with a bitstream. Once the DRAM subsystem is initialized it programs DRAM with the appropriate memory contents for LETC to use. Interfaces between the PS and PL **SHOULD NOT YET BE CONFIGURED**.
+Conductor CLI is mostly idle during this time, save from servicing Conductor ARM requests and potentially prompting the user for files to load. On the other hand, Conductor ARM is busy at work configuring additional peripherals, the DRAM controller and PHY, and programming the PL with a bitstream. Once the DRAM subsystem is initialized it programs DRAM with the appropriate memory contents for LETC to use.
+
+Two important things to note at this point
+- After programming DRAM, ARM L1 and L2 caches should be flushed. Given that LETC itself will use the L2 and the whole subsystem should be cache coherent, this shouldn't matter, but better safe than sorry.
+- Interfaces between the PS and PL **SHOULD NOT YET BE CONFIGURED**. This will be explained in a bit...
 
 Now comes the tricky bit: managing LETC clocks and resets, and configuring PS-PL interfaces. **The order of operations here is VITALLY IMPORTANT to avoid issues**.
 
