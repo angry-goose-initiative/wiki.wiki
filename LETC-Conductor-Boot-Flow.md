@@ -16,7 +16,7 @@ To start, Conductor ARM should configure the clock controller to enable `FCLK_CL
 
 Why is this? Until LETC is reset, the PL **should not be able to interact with any part of the PS whatsoever**. This includes both before and after the PL is configured, as during the time before reset LETC's registers may have powered up in an unknown state. LETC may therefore behave erratically, potentially clobbering DRAM and writing nonsense to Conductor ARM's memory and PS peripherals.
 
-Conductor ARM must wait a bare-minimum of 4 cycles specifically since, according to AMD's Zync 7000 TRM, `FCLK_RESET0_N` ought to be treated as an asynchronous signal, even relative to `FCLK_CLK0`. LETC's standard synchronizer has 3 cycles of latency for safety, and then once this synchronized reset is asserted, since LETC's resets are synchronous, they require one additional cycle to take effect.
+Conductor ARM must wait a bare-minimum of 4 cycles specifically since, according to AMD's Zync 7000 TRM, `FCLK_RESET0_N` ought to be treated as an asynchronous signal, even relative to `FCLK_CLK0`. LETC's standard CDC synchronizer has 3 cycles of latency for safety, and then once this synchronized reset is asserted, since LETC's resets are synchronous, they require one additional cycle to take effect.
 
 Once PS-PL interfaces are configured, it is safe to now set `FCLK_RESET0_N` to 1. Shortly after this LETC should begin executing instructions!
 
