@@ -10,7 +10,7 @@ Conductor ARM begins and performs basic init, in particular setting up UART 0. I
 
 Conductor CLI is mostly idle during this time, save from servicing Conductor ARM requests and potentially prompting the user for files to load. On the other hand, Conductor ARM is busy at work configuring additional peripherals, the DRAM controller and PHY, and programming the PL with a bitstream. Once the DRAM subsystem is initialized it programs DRAM with the appropriate memory contents for LETC to use.
 
-Two important things to note at this point
+Two important things to note at this point:
 - After programming DRAM, ARM L1 and L2 caches should be flushed. Given that LETC itself will use the L2 and the whole subsystem should be cache coherent, this shouldn't matter, but better safe than sorry.
 - Interfaces between the PS and PL **SHOULD NOT YET BE CONFIGURED**. This will be explained in a bit...
 
