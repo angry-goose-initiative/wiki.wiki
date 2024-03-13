@@ -1,6 +1,6 @@
 This page details the LETC/Conductor boot flow.
 
-# Explanation
+# Description
 
 Shortly after the board powers on, its 50MHz crystal oscillator starts up. Soon after the Ethernet PHY's PLL (on the board) locks onto this clock and generates a 125MHz clock output, which is connected to a PL clock pin.
 
@@ -15,6 +15,8 @@ Now comes the tricky bit: managing LETC clocks and resets, and configuring PS-PL
 To start, Conductor ARM should configure the clock controller to enable `FCLK_CLK0` and set `FCLK_RESET0_N` to 0. It is not vitally critical which of these occurs first. However, once the clock is running at 250 MHz and `FCLK_RESET0_N` is 0, **Conductor ARM must wait, at minimum, 4 `FCLK_CLK0` clock cycles before beginning to configure PS-PL interfaces.** It is recommended that it wait significantly more than this (more time doesn't hurt).
 
 Why is this? Until LETC is reset, the PL **should not be able to interact with any part of the PS whatsoever**. This includes both before and after the PL is configured, as during the time before reset LETC's registers may have powered up in an unknown state. LETC may therefore behave erratically, potentially clobbering DRAM and writing nonsense to Conductor ARM's memory and PS peripherals.
+
+Conductor ARM must wait a bare-minimum of 4 cycles specifically since, according to AMD's Zync 7000 TRM, `FCLK_RESET0_N` ought to be treated as an asynchronous signal, even relative to `FCLK_CLK0`. LETC's standard synchronizer has 3 cycles of latency for safety, and then once this synchronized reset is asserted, since LETC's resets are synchronous, they require one additional cycle to take effect.
 
 Once PS-PL interfaces are configured, it is safe to now set `FCLK_RESET0_N` to 1. Shortly after this LETC should begin executing instructions!
 
