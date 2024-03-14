@@ -18,6 +18,8 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
 
 # Top Level Block Diagram
 
+TODO stick with just using the single general-purpose GP port to begin with, then decide on either ACP or HP ports.
+
 ![letc_fc-v0 6 0 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/25dd7637-e138-447f-b452-b24d66dddf75)
 
 # Requirements/Goals
