@@ -20,6 +20,8 @@ LETC may have memory-mapped access to Cora Z7 HIDs including buttons and LEDs. D
 
 TODO stick with just using the single general-purpose GP port to begin with, then decide on either ACP or HP ports.
 
+TODO perhaps add side-channel for Conductor tell letcsbi it wants something? Either simple AXI subordiante, hijack FCLK_RESET1_N, or EMIO with the GPIO PS peripheral.
+
 ![letc_fc-v0 6 0 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/25dd7637-e138-447f-b452-b24d66dddf75)
 
 # Requirements/Goals
