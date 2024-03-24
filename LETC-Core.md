@@ -54,7 +54,9 @@ TODO
 
 ## E1
 
+todo commentary
 
+![letc_core_stage_e1 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/f4b4fa16-ae74-477a-bfc9-1d4174dbaa83)
 
 ## E2
 
