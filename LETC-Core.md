@@ -25,7 +25,7 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 | Operand 1 | Operand 2 | Operation | Needy Instructions | Notes |
 |-|-|-|-|-|
 |`rs1_rdata`|`rs2_rdata`|Any arithmetic one|All `OP` instructions||
-|`rs1_rdata`|`immediate`|Any arithmetic one|All `OP_IMM`, `LOAD`, `STORE` instructions||
+|`rs1_rdata`|`immediate`|Any arithmetic one/`ALU_OP_ADD` for memory|All `OP_IMM`, `LOAD`, `STORE` instructions||
 |Current PC|`immediate`|`ALU_OP_ADD`|`auipc`||
 |Current PC|Constant 4|`ALU_OP_ADD`|`jal`, `jalr`||
 |Zero/Don't Care|`immediate`|`ALU_OP_ADD`/`ALU_OP_PASS2`|`lui`, `csrrwi`|The ALU can either just add zero to the immediate or just pass through operand 2|
