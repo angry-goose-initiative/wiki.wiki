@@ -17,3 +17,12 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 # AXI FSM
 
 ![letc_core_axi_fsm drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/429d4236-9ddd-46e0-a68d-a2c4d7bdfd8b)
+
+# ALU Operand Muxing
+
+- Ignoring rs1/rs2 bypassing from other stages, we need to support the following combinations of operands into the ALU:
+
+| Operand 1 | Operand 2 | Needy Instructions |
+|-|-|-|
+|`rs1_rdata`|`rs2_rdata`|All `OP` instructions|
+|`rs1_rdata`|`immediate`|All `OP_IMM`, `LOAD`, `STORE` instructions|
