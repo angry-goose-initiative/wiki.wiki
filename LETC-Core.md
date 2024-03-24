@@ -37,3 +37,29 @@ Decision:
 - We will mux between `rs1_rdata`, the current PC, `csr_rdata`, and the constant 0 for OP1
 - We will mux between `rs1_rdata`, `rs2_rdata`, the immediate, and the constant 4 for OP2
 - Pass through will be done by adding constant 0 to op2
+
+# Stages
+
+## F1
+
+TODO
+
+## F2
+
+TODO
+
+## D
+
+TODO
+
+## E1
+
+
+
+## E2
+
+TODO
+
+## W
+
+TODO
