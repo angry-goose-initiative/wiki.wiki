@@ -29,4 +29,6 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 |Current PC|`immediate`|`ALU_OP_ADD`|`auipc`||
 |Current PC|Constant 4|`ALU_OP_ADD`|`jal`, `jalr`||
 |Zero/Don't Care|`immediate`|`ALU_OP_ADD`/`ALU_OP_PASS2`|`lui`, `csrrwi`|The ALU can either just add zero to the immediate or just pass through operand 2|
-|CSR|`immediate`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrsi`, `csrci`|Or used for setting, mask clear for clearing|
+|Zero/Don't Care|`rs1_rdata`|`ALU_OP_ADD`/`ALU_OP_PASS2`|`csrrw`|The ALU can either just add zero to RS1 or just pass through operand 2|
+|CSR|`immediate`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrsi`, `csrrci`|Or used for setting, mask clear for clearing|
+|CSR|`rs1_rdata`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrs`, `csrrc`|Or used for setting, mask clear for clearing|
