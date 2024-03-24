@@ -30,9 +30,10 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 |Current PC|Constant 4|`ALU_OP_ADD`|`jal`, `jalr`||
 |Constant 0/Don't Care|`immediate`|`ALU_OP_ADD`/`ALU_OP_PASS2`|`lui`, `csrrwi`|The ALU can either just add zero to the immediate or just pass through operand 2|
 |Constant 0/Don't Care|`rs1_rdata`|`ALU_OP_ADD`/`ALU_OP_PASS2`|`csrrw`|The ALU can either just add zero to RS1 or just pass through operand 2|
-|CSR|`immediate`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrsi`, `csrrci`|Or used for setting, mask clear for clearing. Mask clear is NOT symmetric, or is.|
-|CSR|`rs1_rdata`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrs`, `csrrc`|Or used for setting, mask clear for clearing. Mask clear is NOT symmetric, or is.|
+|`csr_rdata`|`immediate`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrsi`, `csrrci`|Or used for setting, mask clear for clearing. Mask clear is NOT symmetric, or is.|
+|`csr_rdata`|`rs1_rdata`|`ALU_OP_OR`, `ALU_OP_MCLR`|`csrrs`, `csrrc`|Or used for setting, mask clear for clearing. Mask clear is NOT symmetric, or is.|
 
-- We will mux between TODO for OP1
-- We will mux between TODO for OP2
-- Pass through TODO
+Decision:
+- We will mux between `rs1_rdata`, the current PC, `csr_rdata`, and the constant 0 for OP1
+- We will mux between `rs1_rdata`, `rs2_rdata`, the immediate, and the constant 4 for OP2
+- Pass through will be done by adding constant 0 to op2
