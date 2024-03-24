@@ -22,7 +22,11 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 
 - Ignoring rs1/rs2 bypassing from other stages, we need to support the following combinations of operands into the ALU:
 
-| Operand 1 | Operand 2 | Needy Instructions |
-|-|-|-|
-|`rs1_rdata`|`rs2_rdata`|All `OP` instructions|
-|`rs1_rdata`|`immediate`|All `OP_IMM`, `LOAD`, `STORE` instructions|
+| Operand 1 | Operand 2 | Needy Instructions | Notes |
+|-|-|-|-|
+|`rs1_rdata`|`rs2_rdata`|All `OP` instructions||
+|`rs1_rdata`|`immediate`|All `OP_IMM`, `LOAD`, `STORE` instructions||
+|Current PC|`immediate`|`auipc`||
+|Current PC|Constant 4|`jal`, `jalr`||
+|Zero/Don't Care|`immediate`|`lui`, `csrrwi`|The ALU can either just add zero to the immediate or just pass through operand 2|
+|CSR|`immediate`|`csrrsi`, `csrci`|The ALU can either just add zero to the immediate or just pass through operand 2|
