@@ -38,6 +38,12 @@ Decision:
 - We will mux between `rs1_rdata`, `rs2_rdata`, the immediate, and the constant 4 for OP2
 - Pass through will be done by adding constant 0 to op2
 
+# Cache
+
+todo commentary
+
+![letc_core_cache drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/9419180f-8c04-4b5a-a5d4-6632769c84d7)
+
 # Stages
 
 ## F1
