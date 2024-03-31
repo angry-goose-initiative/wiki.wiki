@@ -70,4 +70,6 @@ TODO
 
 ## W
 
-TODO
+todo commentary
+
+![letc_core_stage_w drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/26e66660-783a-4279-a617-9ee719940b3a)
