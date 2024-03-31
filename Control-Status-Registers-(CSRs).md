@@ -346,10 +346,12 @@ See page 32
 ### pmpcfg\<n>
 0x3A\<0,2,4,6,...,62>
 - Physical memory protection configuration (low)
+- WARL and since we don't support PMP these are all read-only zero
 
 ### pmpcfgh\<n>
 0x3A\<1,3,5,7,...,63>
 - Physical memory protection configuration (high)
+- WARL and since we don't support PMP these are all read-only zero
 
 ### mcycle
 0xB00
