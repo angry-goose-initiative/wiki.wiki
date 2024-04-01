@@ -50,6 +50,8 @@ todo commentary
 
 todo commentary
 
+![letc_core_stage_f1 drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/2b076051-2544-4d9a-82a5-9d6af13ffca4)
+
 ## F2
 
 TODO
