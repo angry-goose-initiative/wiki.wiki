@@ -89,18 +89,18 @@ TODO add wavedrom register diagrams for this
 0x300
 - Machine status register (low)
 - mstatus[31]: SD
-    - Read-only and set if FS, VS, or XS is set to 11. Since those are read-only 0, this will also be read-only 0
-- mstatus[30:23]: WPRI (read-only 0)
+    - Read-only and set if FS, VS, or XS is set to 11. Since those are read-only zero, this is read-only zero
+- mstatus[30:23]: WPRI (read-only zero)
 - mstatus[22]: TSR
     - Trap SRET
     - When this field is set, attempts to execute SRET while operating in S-mode will raise an illegal instruction exception
 - mstatus[21]: TW
     - Timeout wait
     - A bit that should be writable, but won’t have any effect since we can make the timeout wait 0 which would make an attempt to execute a WFI instruction raise an illegal instruciton exception whether this is set or not
-    - For simplification, we will make this read-only 0
+    - For simplification, we will make this read-only zero
 - mstatus[20]: TVM
     - Trap Virtual Memory
-    - When TVM=1, attempts to read or write to satp or execute an SFENCE.VMA or SINVAL.VMA instruction while executing in S-mode will raise an illegal instruction exception
+    - When TVM is set, attempts to read or write to satp or execute an SFENCE.VMA or SINVAL.VMA instruction while executing in S-mode will raise an illegal instruction exception
     - When TVM=0, these operations are permitted in S-mode
 - mstatus[19]: MXR
     - Make eXecutable Readable (modifies the privilege with which loads access virtual memory)
