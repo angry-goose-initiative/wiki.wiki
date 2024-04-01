@@ -54,7 +54,7 @@ TODO add wavedrom register diagrams for this
 - Can also be written by software
 - scause\[31]: Interrupt bit, set if the trap was caused by interrupt
 - scause[31:0]: Exception code
-    - This field is required to hold values 0-31 so scause[4:0] must be writable but the other bits don’t have to be thus we will make scause[31:5] read-only 0
+    - This field is required to hold values 0-31 so scause[4:0] must be writable but the other bits don’t have to be thus scause[31:5] is read-only zero
 
 ### stval
 0x143
@@ -163,10 +163,7 @@ TODO add wavedrom register diagrams for this
 ### misa
 0x301
 - Machine ISA register
-- misa[31:30] indicates XLEN. We will set these to 01 to indicate an XLEN of 32. These bits are optionally writable, but we will not allow this.
-- misa[29:26] are always 0
-- misa[25:0] indicates extensions (table on page 17)
-- We support A, I, M, S, U, and X so this reg would be hard wired to 0b0100001000000010001000 if we wanted to indicate the extensions that we support, but we are instead making this read-only 0
+- We don't implement this register so it's read-only zero
 
 ### medeleg
 0x302
