@@ -5,29 +5,21 @@ TODO add wavedrom register diagrams for this
 ### sstatus
 0x100
 - Supervisor status register
-- This register is a restricted view of [mstatus](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs)#mstatus)
-- mstatus[23:20, 17, 12:11, 7, 3] are restricted (read-only 0)
+- Restricted view of [mstatus](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs)#mstatus)
+- mstatus[23:20, 17, 12:11, 7, 3] are restricted (read-only zero)
 
 ### sie
 0x104
 - Supervisor interrupt-enable register
-- Interrupt cause number _i_ corresponds to bit _i_ in sie
-- sie[31:16] is for custom/platform use, we will make these read-only 0
-- sie[15:0]: standard interrupt cause
-- An interrupt _i_ will trap to S-mode if both are true:
-    - Either the current privilege mode is S and the SIE bit in sstatus (mstatus) is set or the current privilege mode is U and
-    - Bit _i_ is set in both sip and sie
+- Restricted view of [mie](https://github.com/angry-goose-initiative/wiki/wiki/Control-Status-Registers-(CSRs)#mie)
 
 ### stvec
 0x105
 - Supervisor trap handler bass address
 - Holds trap vector configuration
 - stvec[31:2]: BASE (Trap vector base address)
-    - The base address (in decimal) is 4
 - stvec[1:0]: MODE
-    - This field will be read-only 0b01 (vectored)
 - All synchronous exceptions into S-mode will cause the pc to be set to the the address in the BASE field, whereas interrupts cause the pc to be set to the address in the BASE field plus four times the interrupt cause number (scause shifted left by 2).
-- This register will be read-only 0x00000011
 
 ### scounteren
 0x106
@@ -194,14 +186,20 @@ TODO add wavedrom register diagrams for this
 ### mie
 0x304
 - Machine Interrupt-Enable Register
-- This and mip are very similar
-- Cause number *i* corresponds with bit *i*
-- An interrupt *i* will trap to M-mode if all are true:
-    - Either the current privilege mode is M and the MIE bit in the mstatus register is set, or the current privilege mode is less than M-mode
+- Interrupt cause number *i* corresponds with bit *i*
+- Interrupt *i* will trap to M-mode if all are true:
+    - Either the current privilege mode is M and mstatus.MIE is set, or the current privilege mode is less than M
     - Bit *i* is set in both mip and mie
     - Bit *i* is not set in mideleg
 
-- mie[31:16] are for platform or custom use. We will likely make these read-only 0.
+Interrupt cause number _i_ corresponds to bit _i_ in sie
+- sie[31:16] is for custom/platform use, we will make these read-only 0
+- sie[15:0]: standard interrupt cause
+- An interrupt _i_ will trap to S-mode if both are true:
+    - Either the current privilege mode is S and the SIE bit in sstatus (mstatus) is set or the current privilege mode is U and
+    - Bit _i_ is set in both sip and sie
+
+- mie[31:16] are for platform or custom use. We will likely make these read-only zero.
 - mie[15:0] are for standard cause interrputs
     - mie[15:12, all other even bits]: read-only 0
     - mie[11]: MEIP, interrupt enable bit for machine level external interrupts
@@ -234,7 +232,7 @@ See page 32
 - mcounteren[1]: TM
 - mcounteren[0]: CY
 - When the CY, TM, IR, or HPMn bit in the mcounteren register is clear, attempts to read the cycle, time, instret, or hpmcountern register while executing in S-mode or U-mode will cause an illegal instruction exception. When one of these bits is set, access to the corresponding register is permitted in S-mode.
-- We are making this register read-only 0
+- We are making this register read-only zero
 
 ### menvcfg
 0x30A
