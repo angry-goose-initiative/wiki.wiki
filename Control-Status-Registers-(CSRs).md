@@ -24,29 +24,27 @@ TODO add wavedrom register diagrams for this
 ### scounteren
 0x106
 - Supervisor counter enable
-- This will be read-only 0
-- Thus, reads of performance counters in U-mode will cause an exception
+- We never allow U-mode to read performance counters so this will be read-only zero
 
 ### senvcfg
 0x10A
 - Supervisor environment configuration register
 - senvcfg[31:8]: WPRI (read-only 0)
-- senvcfg[7:4]: Allocated for future extensions, we will make these read-only 0
+- senvcfg[7:4]: Allocated for future extensions, we will make these read-only zero
 - senvcfg[3:1]: WPRI (read-only 0)
 - senvcfg[0]: FIOM
 
 ### sscratch
 0x140
 - Scratch register for supervisor trap handlers
-- Holds software-controlled data, must be readable and writable
+- Holds software-controlled data so R/W
 - Typically, sscratch is used to hold a pointer to the hart-local supervisor context while the hart is executing user code. At the beginning of a trap handler, sscratch is swapped with a user register to provide an initial working register
 
 ### sepc
 0x141
 - Supervisor exception program counter
-- sepc[1:0]: read-only 0 since our IALIGN=32
+- sepc[1:0]: read-only zero since our IALIGN=32
 - When a trap is taken into S-mode (from S or U-mode), sepc is written with the virtual address of the instruction that was interrupted or that encountered the exception
-- If the virtual address is invalid and can’t be stored in the register, we can convert it so it fits (not sure when this would happen)
 - Can also be written by software
 
 ### scause
@@ -79,12 +77,11 @@ TODO add wavedrom register diagrams for this
 - Supervisor address translation and protection
 - satp\[31]: MODE
     - Selects the current address-translation scheme
-    - 0 means bare (no translation or protection)
-    - 1 means Sv32 (Page-based 32-bit virtual addressing)
+    - 0: bare (no translation or protection)
+    - 1: Sv32 (Page-based 32-bit virtual addressing)
 - satp[30:22]: ASID
     - Address space identifier
-    - Facilitates address-translation fences on a per-address-space basis
-    - We will make this field read-only 0
+    - We don't support ASID's so this is read-only zero
 - satp[21:0]: PPN
     - Physical page number of the root page table, i.e. its supervisor physical address divided by 4 KiB
 
