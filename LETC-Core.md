@@ -42,7 +42,7 @@ Decision:
 
 todo commentary
 
-
+![letc_core_cache-More well defined drawio](https://github.com/angry-goose-initiative/wiki/assets/40674968/50209e4b-4b70-431b-9557-c0c9013eef6e)
 
 # Stages
 
