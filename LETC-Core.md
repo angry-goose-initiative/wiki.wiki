@@ -46,7 +46,7 @@ todo commentary
 
 Cache FSM behaviour:
 
-![Screenshot 2024-04-07 114843](https://github.com/angry-goose-initiative/wiki/assets/67602506/f1a54d72-fa4f-4839-8f8d-84d6128d9cd4)
+![Screenshot 2024-04-07 120622](https://github.com/angry-goose-initiative/wiki/assets/67602506/5ec5629f-8871-403b-bc26-89485674b5d7)
 
 
 # Stages
