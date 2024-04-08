@@ -1,1 +1,41 @@
-todo discuss register / memory hazards and how they are mitigated in the LETC Core
+# Register RAW Hazards
+
+Note that we ignore hazards associated with `x0` because that register is always 0, and thus the hazard is not actually present.
+
+## Decode
+
+Since we begin accessing registers in the decode stage, this is the stage where we need to begin worrying about hazards.
+
+In addition to wanting to have our register operands prepped for execute 1 to consume, since we decide branches in decode as well, this further complicates things and we need to be careful with stalling or bypassing. However, we do have the benefit of the register file being designed to pass through data when it is written and read on the same clock cycle, so we never need to forward from the writeback stage explicitly.
+
+There are two cases to consider: when decode is processing a control transfer instruction, and when it processes any other instruction.
+
+### Control Transfer instructions
+
+When decode is processing a control transfer instruction, it is possible that it will need to consume the contents of `rs1`, `rs2`, or both. This is both when we are processing a conditional branch which must compare the contents of `rs1` and `rs2`, and when executing the `jalr` instruciton.
+
+In this case, we don't have the option of waiting until a later stage the perform the bypass since the only connections back to `f1` are from decode. Therefore, if `e1`'s ALU result is targeting a register that is one of the same ones our branch depends on, we must stall, as it would be too long of a combinational path to go from the output flop stage of decode, through `e1`'s ALU, through the branch comparator, into `f1`. We can then bypass the ALU result from the output flop stage of `e1` into decode.
+
+For a similar reason, however, this bypass path does NOT suffice if the result of a memory read in the `e2` stage is depended on in decode. To more easily achieve timing closure, we must also stall in this case as well. This will cause the result to move into the `w` stage where, as discussed before, there is no longer a hazard as the new data can be bypassed through the RF. (The same goes for if the hazard is from the ALU result in the writeback stage)
+
+todo
+
+### Control Transfer instructions
+
+todo
+
+## Execute 1
+
+todo
+
+## Execute 2 and Writeback
+
+todo
+
+# Instruction RAW Hazards
+
+TODO discuss how we handle `fence.i`
+
+# Useful References
+
+- [My old hazard code for JZJPipelinedCoreC](https://git.jekel.ca/JZJ/jzjpipelinedcorec/src/branch/master/src/jzjpcc/jzjpcc_hazard_unit.sv)
