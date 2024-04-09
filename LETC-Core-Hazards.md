@@ -10,7 +10,7 @@ In addition to wanting to have our register operands prepped for execute 1 to co
 
 There are two cases to consider: when decode is processing a control transfer instruction, and when it processes any other instruction.
 
-### Control Transfer instructions
+### Control transfer instructions
 
 When decode is processing a control transfer instruction, it is possible that it will need to consume the contents of `rs1`, `rs2`, or both. This is both when we are processing a conditional branch which must compare the contents of `rs1` and `rs2`, and when executing the `jalr` instruciton.
 
@@ -18,11 +18,9 @@ In this case, we don't have the option of waiting until a later stage the perfor
 
 For a similar reason, however, this bypass path does NOT suffice if the result of a memory read in the `e2` stage is depended on in decode. To more easily achieve timing closure, we must also stall in this case as well. This will cause the result to move into the `w` stage where, as discussed before, there is no longer a hazard as the new data can be bypassed through the RF. (The same goes for if the hazard is from the ALU result in the writeback stage)
 
-todo
+### Other instructions
 
-### Control Transfer instructions
-
-todo
+There's no hard need to bypass the registers for any other instructions because their values aren't actually used until `e1`. We thus just wait one cycle and deal with the bypassing in that stage instead! This simplifies things because it means the only thing we ever need to bypass to decode is the ALU result after the `e1`->`e2` flop stage!
 
 ## Execute 1
 
