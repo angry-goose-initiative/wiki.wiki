@@ -12,7 +12,7 @@ There are two cases to consider: when decode is processing a control transfer in
 
 ### Control transfer instructions
 
-When decode is processing a control transfer instruction, it is possible that it will need to consume the contents of `rs1`, `rs2`, or both. This is both when we are processing a conditional branch which must compare the contents of `rs1` and `rs2`, and when executing the `jalr` instruciton.
+When decode is processing a control transfer instruction, it is possible that it will need to consume the contents of `rs1`, `rs2`, or both. This is both when we are processing a conditional branch which must compare the contents of `rs1` and `rs2`, and when executing the `jalr` instruction.
 
 In this case, we don't have the option of waiting until a later stage the perform the bypass since the only connections back to `f1` are from decode. Therefore, if `e1`'s ALU result is targeting a register that is one of the same ones our branch depends on, we must stall, as it would be too long of a combinational path to go from the output flop stage of decode, through `e1`'s ALU, through the branch comparator, into `f1`. We can then bypass the ALU result from the output flop stage of `e1` into decode.
 
@@ -24,11 +24,13 @@ There's no hard need to bypass the registers for any other instructions because 
 
 ## Execute 1
 
-todo
+We also need to worry about
 
-## Execute 2 and Writeback
+## Execute 2 and writeback
 
-todo
+In execute 2 there are (effectively) no longer any registers to process. In particular, we've latched the alu result at this point so even if there _was_ a hazard that would have change the ALU's result / target memory address to access it's too late to fix it here anyways. We should have dealt with it in `e1`! Yes, technically we do have `rs2` as the data to store for store instructions, so we could bypass that here instead of stalling in `e1` in the immediate past cycle for it to be ready _specifically just for STOREs_, but that minor optimization doesn't seem worth it.
+
+For writeback, well, there are no stages after writeback. So no hazards are possible and there's nothing to bypass from!
 
 # CSR Hazards
 
