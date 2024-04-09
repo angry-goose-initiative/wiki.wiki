@@ -30,6 +30,10 @@ todo
 
 todo
 
+# CSR Hazards
+
+todo
+
 # Instruction RAW Hazards
 
 TODO discuss how we handle `fence.i`
