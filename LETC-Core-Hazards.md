@@ -28,6 +28,8 @@ There's no hard need to bypass the registers for any other instructions because 
 
 We need to worry about register operands in this stage as well. The yet-to-be-written result of a previous computation for either `rs1` or `rs2` may be within `e2` (the output of the `e1` flop stage) or currently in writeback being written to the RF. Unlike `decode`, since we don't have direct RF access, we can't simply rely on getting the "new value" through the RF, we must be explicitly bypassed it from write back. No stalling is necessary (not due to register dependencies at least, we may need to stall for the dtlb or backpressure from `e2`), and bypassing should handle this in entirety! :)
 
+FIXME no actually, we need one cycle of stalling (load to use latency).
+
 ## Execute 2 and writeback
 
 In execute 2 there are (effectively) no longer any registers to process. In particular, we've latched the alu result at this point so even if there _was_ a hazard that would have change the ALU's result / target memory address to access it's too late to fix it here anyways. We should have dealt with it in `e1`! Yes, technically we do have `rs2` as the data to store for store instructions, so we could bypass that here instead of stalling in `e1` in the immediate past cycle for it to be ready _specifically just for STOREs_ (and not for `rs1`, only `rs2`), but that minor optimization doesn't seem worth it.
