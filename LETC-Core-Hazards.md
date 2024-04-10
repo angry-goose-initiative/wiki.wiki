@@ -2,7 +2,7 @@
 
 Note that we ignore hazards associated with `x0` because that register is always 0, and thus the hazard is not actually present.
 
-Also note we ignore CSR reads->GPR registers, since we will basically do CSR instructions on their own with all other stages flushed.
+Also note we ignore CSR reads->GPR registers, since we will basically do CSR instructions on their own with all other stages flushed (because CSR accesses can have some really weird side effects, and are so infrequent that this cost doesn't matter).
 
 ## Decode
 
