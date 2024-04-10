@@ -30,7 +30,7 @@ We need to worry about register operands in this stage as well. The yet-to-be-wr
 
 In execute 2 there are (effectively) no longer any registers to process. In particular, we've latched the alu result at this point so even if there _was_ a hazard that would have change the ALU's result / target memory address to access it's too late to fix it here anyways. We should have dealt with it in `e1`! Yes, technically we do have `rs2` as the data to store for store instructions, so we could bypass that here instead of stalling in `e1` in the immediate past cycle for it to be ready _specifically just for STOREs_ (and not for `rs1`, only `rs2`), but that minor optimization doesn't seem worth it.
 
-For writeback, well, there are no stages after writeback. So no hazards are possible and there's nothing to bypass from!
+For writeback, well, there are no stages after writeback. So no hazards are possible and there's nothing to bypass from or stall for!
 
 # CSR Hazards
 
