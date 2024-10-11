@@ -5,18 +5,20 @@ _This page describes how virtual memory works on our EEI_
 - Pages are 4 KiB
 - Superpages are 4 MiB
 - A virtual address (va) is partitioned as follows:
-    - va[31:22] = VPN[1]
-    - va[21:12] = VPN[0]
-    - va[11:0] = Page offset
-    - (VPN stands for Virtual Page Number)
+
+    | 31:22 | 21:12 | 11:0 |
+    | :-: | :-: | :-: |
+    | VPN[1] | VPN[0] | Page Offset |
+    - VPN: Virtual Page Number
 - Two-level page table
-- 20-bit VPN is translated into a 22-bit physical page number (PPN) and then the page offset is concatinated to the end of the PPN to get a 34-bit physical address
+- 20-bit VPN is translated into a 22-bit physical page number (PPN) and concatenated with the page offset to get a 34-bit physical address
 - The page table is 4 KiB (same size as a page and must be aligned to a page boundary)
 - When operating in bare mode, 32-bit addresses are zero-extended resulting in a 34-bit physical address
 
-## Page Table Entry (pte)
+## Page Table Entry
 
-A pte is partitioned as follows:
+A page table entry (pte) is partitioned as follows:
+
 | 31:20 | 19:10 | 9:8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | PPN[1] | PPN[0] | RSW | D | A | G | U | X | W | R | V |
@@ -42,9 +44,10 @@ A pte is partitioned as follows:
 
 
 - A PTE address is partitioned as follows:
-    - [33:12] PPN
-    - [11:2] va.VPN[i]
-    - [1:0] 0b00
+
+    | 33:12 | 11:2 | 1:0 |
+    | :-: | :-: | :-: |
+    | PPN | va.VPN[i] | 0b00 |
 
 # Translation Process
 
