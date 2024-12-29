@@ -35,6 +35,7 @@
 - [LETC Bus Protocols](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Bus-Protocols)
 - [LETC Common IP](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Common-IP)
 - [LETC Timing Considerations](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Timing-Considerations)
+- [LETC Memory Brainstorming](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Memory-Brainstorming)
 
 ## Notes/Brainstorming
 - [LETC/Conductor Boot Flow](https://github.com/angry-goose-initiative/wiki/wiki/LETC-Conductor-Boot-Flow)
