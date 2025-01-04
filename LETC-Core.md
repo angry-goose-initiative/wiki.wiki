@@ -10,7 +10,7 @@ Possible solution: concede flop-based TLBS, keep SRAM-based cache. Address regis
 
 ## v0.9.0
 
-![Uploading letc_core_top-v0.9.0.drawio.png…]()
+![letc_core_top-v0 9 0 drawio](https://github.com/user-attachments/assets/bf2f509e-6b7b-4887-beb8-645f1b6c2c1b)
 
 ## v0.7.0
 
