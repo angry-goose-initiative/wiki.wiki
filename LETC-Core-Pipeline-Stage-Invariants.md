@@ -3,3 +3,4 @@
     - Stall signal is known
     - Flush signal is known
     - Flush and stall are not asserted at the same time
+2. Outputs remain constant when stage is stalled
